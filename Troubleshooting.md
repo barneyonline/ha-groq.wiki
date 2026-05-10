@@ -1,16 +1,34 @@
-# Troubleshooting
+<img src="images/banners/troubleshooting.png" alt="Troubleshooting banner" width="100%">
 
-## Invalid API Key
+Use this page to diagnose authentication failures, missing services or models, cloud connectivity, rate limits, TTS audio issues, and safe issue reporting.
+
+## Contents
+
+- [Authentication issues](#authentication-issues)
+- [Cannot connect](#cannot-connect)
+- [Model is missing](#model-is-missing)
+- [Service or entity is missing](#service-or-entity-is-missing)
+- [Unsupported option](#unsupported-option)
+- [Text-to-Speech audio normalization fails](#text-to-speech-audio-normalization-fails)
+- [Rate limits](#rate-limits)
+- [Diagnostics](#diagnostics)
+- [Support and issue reporting](#support-and-issue-reporting)
+- [Privacy](#privacy)
+- [Related pages](#related-pages)
+
+## Authentication issues
 
 If setup fails with an authentication error:
 
-1. Confirm the API key in the Groq Console.
+1. Confirm the API key in the [Groq Console](https://console.groq.com/).
 2. Create a fresh key if needed.
 3. Run the Groq reauthentication flow in Home Assistant.
 
 API keys are redacted from diagnostics, but they should still never be posted in public issues.
 
-## Cannot Connect
+![Groq reauthentication flow](images/groq-reauth-flow.png)
+
+## Cannot connect
 
 Check:
 
@@ -19,7 +37,7 @@ Check:
 - no firewall or proxy is blocking outbound HTTPS
 - Groq is not reporting an outage on the [Groq status page](https://groqstatus.com/)
 
-## Model Is Missing
+## Model is missing
 
 The setup flow discovers active models for the selected API key and filters them by service type.
 
@@ -27,13 +45,36 @@ If a model is missing:
 
 - confirm the model is available to your Groq account
 - confirm the model supports the service type you are adding
+- use `groq.list_models` with refresh enabled to inspect the account model list
 - retry setup later if Groq model discovery is temporarily unavailable
 
-## Unsupported Option
+![List models action](images/list-models-action.png)
 
-Reasoning, prompt caching, and structured output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+## Service or entity is missing
 
-## Text-to-Speech Audio Normalization Fails
+The initial Groq setup flow creates only an account entry. Service-specific behavior appears after you add service entries from the integration page.
+
+If the expected entity or service target is missing:
+
+- open the Groq integration entry and confirm the service subentry exists
+- reload the Groq integration entry
+- confirm the service type matches the surface you expect
+- check Home Assistant logs for setup errors
+
+| Expected surface | Required service entry |
+| --- | --- |
+| Conversation entity or AI Task entity | Text Generation |
+| STT entity for voice pipelines | Speech-to-Text |
+| TTS entity for `tts.speak` | Text-to-Speech |
+| `groq.analyze_image` or `groq.extract_text_from_image` defaults | Image Recognition |
+
+## Unsupported option
+
+Reasoning, prompt caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+
+For image, speech, and TTS services, the setup flow filters model choices by service type. If a manually entered model fails, verify it supports the selected Groq endpoint.
+
+## Text-to-Speech audio normalization fails
 
 Audio normalization requires `ffmpeg` on the Home Assistant host.
 
@@ -43,11 +84,16 @@ If normalized TTS fails:
 2. Confirm `ffmpeg` is installed and available to Home Assistant.
 3. Check Home Assistant logs for process errors.
 
-## Rate Limits
+## Rate limits
 
-Groq account limits and model limits are enforced by Groq. The integration also includes local free-tier protection for built-in Orpheus TTS limits, but that protection is not a complete account quota system.
+Groq account limits and model limits are enforced by Groq. The integration also includes local per-service free-tier protection, but that protection is not a complete account quota system.
 
-If requests fail with rate-limit errors, reduce automation frequency, use caching where appropriate, or check Groq account limits.
+If requests fail with rate-limit errors:
+
+- reduce automation frequency
+- use prompt caching where appropriate
+- split heavy automations across separate named services only when that matches your account/project design
+- check Groq account limits and the Groq status page
 
 ## Diagnostics
 
@@ -55,4 +101,29 @@ Download diagnostics from the Groq integration page when reporting issues.
 
 Diagnostics include setup options, enabled service types, selected models, and runtime configuration. API keys are redacted.
 
-Do not include private prompts, camera images, generated audio, household data, or API keys in public issues.
+![Download diagnostics](images/download-diagnostics.png)
+
+## Support and issue reporting
+
+Report issues at <https://github.com/barneyonline/ha-groq/issues>.
+
+Before opening an issue:
+
+- confirm Home Assistant version and integration version
+- include which service type is affected
+- include the selected model ID
+- attach downloaded diagnostics if relevant
+- include Home Assistant log excerpts around the failure
+
+## Privacy
+
+Do not include private prompts, camera images, generated audio, household data, local file paths containing sensitive names, or API keys in public issues.
+
+## Related pages
+
+- [Installation](Installation)
+- [Account and Service Setup](Account-and-Service-Setup)
+- [Text Generation](Text-Generation)
+- [Speech-to-Text](Speech-to-Text)
+- [Text-to-Speech](Text-to-Speech)
+- [Image Recognition](Image-Recognition)

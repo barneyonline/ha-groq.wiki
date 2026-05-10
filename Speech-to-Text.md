@@ -1,23 +1,57 @@
-# Speech-to-Text
+<img src="images/banners/speech-to-text.png" alt="Speech-to-Text banner" width="100%">
 
-Speech-to-Text services create Home Assistant STT entities for voice pipelines.
+Use this page to configure Groq Speech-to-Text services for Home Assistant voice pipelines and direct audio transcription.
+
+## Contents
+
+- [Setup](#setup)
+- [Voice pipelines](#voice-pipelines)
+- [Transcribe audio action](#transcribe-audio-action)
+- [Language hints](#language-hints)
+- [Built-in fallback models](#built-in-fallback-models)
+- [Related pages](#related-pages)
 
 ## Setup
 
+Speech-to-Text services create Home Assistant STT entities for voice pipelines.
+
 1. Open the Groq integration page.
-2. Choose Add Speech-to-Text.
+2. Choose **Add Speech-to-Text**.
 3. Enter a friendly service name.
 4. Select a Groq Whisper model.
 5. Select a language hint.
+6. Enable free-tier protection if you want this service paused locally after Groq reports a limit reset time.
 
-## Built-In Fallback Models
+| View | Screenshot |
+| --- | --- |
+| Speech-to-Text setup | <a href="images/speech-to-text-setup.png" target="_blank" rel="noopener"><img src="images/speech-to-text-setup.png" alt="Speech-to-Text setup form" width="420"></a> |
+| Generated STT entity | <a href="images/speech-to-text-entity.png" target="_blank" rel="noopener"><img src="images/speech-to-text-entity.png" alt="Groq Speech-to-Text entity" width="420"></a> |
 
-The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs:
+## Voice pipelines
 
-- `whisper-large-v3-turbo`
-- `whisper-large-v3`
+After creating a Speech-to-Text service, select the generated Groq STT entity in a Home Assistant voice pipeline.
 
-## Language Hints
+![Voice pipeline using Groq STT](images/speech-to-text-voice-pipeline.png)
+
+## Transcribe audio action
+
+Use `groq.transcribe_audio` from Developer Tools -> Actions, scripts, or automations when you want to transcribe an audio file outside the normal voice pipeline.
+
+```yaml
+action: groq.transcribe_audio
+data:
+  service_id: Voice Pipeline STT
+  audio_file: media-source://media_source/local/recording.wav
+  language: en-US
+  prompt: Home automation command.
+response_variable: groq_transcript
+```
+
+You can also use `audio_path` for an allowlisted local path.
+
+![Transcribe audio action](images/transcribe-audio-action.png)
+
+## Language hints
 
 The service can send a language hint to Groq for transcription. The default follows the Home Assistant language when available.
 
@@ -34,6 +68,16 @@ Built-in language options include:
 - Korean: `ko-KR`
 - Chinese: `zh-CN`
 
-## Home Assistant Voice Pipelines
+## Built-in fallback models
 
-After creating a Speech-to-Text service, select the generated Groq STT entity in a Home Assistant voice pipeline.
+The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs:
+
+- `whisper-large-v3-turbo`
+- `whisper-large-v3`
+
+## Related pages
+
+- [Account and Service Setup](Account-and-Service-Setup)
+- [Text Generation](Text-Generation)
+- [Text-to-Speech](Text-to-Speech)
+- [Troubleshooting](Troubleshooting)

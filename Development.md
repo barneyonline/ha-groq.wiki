@@ -1,6 +1,35 @@
-# Development
+<img src="images/banners/development.png" alt="Development banner" width="100%">
 
-## Repository Layout
+Use this page as a contributor map for the Groq integration source layout, runtime shape, test harness, and safety rules.
+
+## Contents
+
+- [Runtime shape](#runtime-shape)
+- [Repository layout](#repository-layout)
+- [Test harness](#test-harness)
+- [CI parity checks](#ci-parity-checks)
+- [Development notes](#development-notes)
+- [Related pages](#related-pages)
+
+## Runtime shape
+
+The integration creates one Groq account config entry and one or more service subentries. Service subentries determine which Home Assistant platforms are set up and which Groq response services have usable defaults.
+
+```mermaid
+flowchart TD
+    A["Config flow"] --> B["Groq account entry"]
+    B --> C["Service subentries"]
+    C --> D["Runtime data"]
+    D --> E["Groq API client"]
+    D --> F["Conversation entity"]
+    D --> G["AI Task entity"]
+    D --> H["STT entity"]
+    D --> I["TTS entity"]
+    D --> J["Response services"]
+    E --> K["Groq cloud APIs"]
+```
+
+## Repository layout
 
 Integration source lives in `custom_components/groq/`.
 
@@ -20,7 +49,7 @@ Important modules:
 
 Tests live under `tests/components/groq/`.
 
-## Test Harness
+## Test harness
 
 Tests run in the Home Assistant Docker-based harness:
 
@@ -34,7 +63,7 @@ Run a targeted test command:
 scripts/test python -m pytest tests/components/groq -q
 ```
 
-## CI Parity Checks
+## CI parity checks
 
 ```bash
 scripts/test python scripts/validate_quality_scale.py
@@ -42,10 +71,16 @@ scripts/test python scripts/importtime_profile.py --strict-integration-warnings
 scripts/test python -m pytest --cov=custom_components.groq --cov-report=term-missing --cov-fail-under=80 -q
 ```
 
-## Development Notes
+## Development notes
 
 - Keep network calls async and non-blocking.
 - Do not log API keys, prompts, image bytes, audio bytes, or sensitive Home Assistant data.
-- Prefer Home Assistant-native entity surfaces where they exist: `conversation`, `stt`, and `tts`.
+- Prefer Home Assistant-native entity surfaces where they exist: `conversation`, `ai_task`, `stt`, and `tts`.
 - Use response services for one-shot operations that return generated data.
-- Add tests for config validation, network error paths, model gating, and service behavior.
+- Add tests for config validation, network error paths, model gating, response services, and service subentry behavior.
+
+## Related pages
+
+- [Account and Service Setup](Account-and-Service-Setup)
+- [Text Generation](Text-Generation)
+- [Troubleshooting](Troubleshooting)

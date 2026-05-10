@@ -1,35 +1,89 @@
-# Image Recognition
+<img src="images/banners/image-recognition.png" alt="Image Recognition banner" width="100%">
 
-Image Recognition services inspect image URLs and return generated text.
+Use this page to configure Groq Image Recognition services for camera snapshots, Home Assistant media images, allowlisted local files, image URLs, and OCR-style prompts.
+
+## Contents
+
+- [Setup](#setup)
+- [Analyze image action](#analyze-image-action)
+- [Extract text action](#extract-text-action)
+- [Image inputs](#image-inputs)
+- [Built-in fallback models](#built-in-fallback-models)
+- [Related pages](#related-pages)
 
 ## Setup
 
 1. Open the Groq integration page.
-2. Choose Add Image Recognition.
+2. Choose **Add Image Recognition**.
 3. Enter a friendly service name.
 4. Select a vision-capable model.
 5. Optionally set a system prompt to guide answers.
+6. Enable free-tier protection if you want this service paused locally after Groq reports a limit reset time.
 
-## Service Call
+| View | Screenshot |
+| --- | --- |
+| Image Recognition setup | <a href="images/image-recognition-setup.png" target="_blank" rel="noopener"><img src="images/image-recognition-setup.png" alt="Image Recognition setup form" width="420"></a> |
+| Analyze Image action | <a href="images/analyze-image-action.png" target="_blank" rel="noopener"><img src="images/analyze-image-action.png" alt="Analyze Image action" width="420"></a> |
+
+## Analyze image action
+
+Use `groq.analyze_image` when you want the model to answer a question about an image.
+
+```yaml
+action: groq.analyze_image
+data:
+  prompt: Describe anything unusual in this camera image.
+  camera_entity_id: camera.front_yard
+  model: meta-llama/llama-4-scout-17b-16e-instruct
+response_variable: groq_image
+```
+
+You can also pass an image URL:
 
 ```yaml
 action: groq.analyze_image
 data:
   prompt: Describe anything unusual in this camera image.
   image_url: https://example.com/snapshot.jpg
-  model: meta-llama/llama-4-scout-17b-16e-instruct
 response_variable: groq_image
 ```
 
-## Built-In Fallback Models
+## Extract text action
+
+Use `groq.extract_text_from_image` when you want OCR-style output from the configured Image Recognition service.
+
+```yaml
+action: groq.extract_text_from_image
+data:
+  camera_entity_id: camera.entry_table
+  prompt: Extract all visible text. Return only the text.
+response_variable: groq_ocr
+```
+
+![Extract text from image action](images/extract-text-from-image-action.png)
+
+## Image inputs
+
+The image actions support these input sources:
+
+| Input | Use it for | Notes |
+| --- | --- | --- |
+| `camera_entity_id` | Current Home Assistant camera snapshot | Best for automations and security/event workflows. |
+| `image_file` | Home Assistant media image | Use the media selector from Developer Tools -> Actions. |
+| `image_path` | Advanced local file path | The path must be allowed in Home Assistant `allowlist_external_dirs`. |
+| `image_url` | Public or data URL | Useful for webhook or externally hosted snapshots. |
+
+Provide one image source per call.
+
+## Built-in fallback models
 
 The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs:
 
 - `meta-llama/llama-4-scout-17b-16e-instruct`
 - `meta-llama/llama-4-maverick-17b-128e-instruct`
 
-## OCR Notes
+## Related pages
 
-OCR support is present in the service architecture and service schema, but the setup flow currently exposes Image Recognition as the user-facing vision service.
-
-If you need text extraction, use an Image Recognition prompt that asks the model to transcribe visible text, or use `groq.extract_text_from_image` if it is available in your installed version.
+- [Account and Service Setup](Account-and-Service-Setup)
+- [Text Generation](Text-Generation)
+- [Troubleshooting](Troubleshooting)
