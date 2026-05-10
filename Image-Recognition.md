@@ -60,7 +60,7 @@ data:
 response_variable: groq_ocr
 ```
 
-![Extract text from image action](images/extract-text-from-image-action.png)
+<a href="images/extract-text-from-image-action.png" target="_blank" rel="noopener"><img src="images/extract-text-from-image-action.png" alt="Extract Text From Image action" width="640"></a>
 
 ## Image inputs
 

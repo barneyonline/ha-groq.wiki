@@ -47,7 +47,7 @@ data:
     vocal_directions: calm
 ```
 
-![TTS speak action](images/tts-speak-action.png)
+<a href="images/tts-speak-action.png" target="_blank" rel="noopener"><img src="images/tts-speak-action.png" alt="Speak action using text-to-speech" width="640"></a>
 
 ## Voices
 

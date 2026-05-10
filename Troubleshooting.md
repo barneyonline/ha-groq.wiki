@@ -26,7 +26,7 @@ If setup fails with an authentication error:
 
 API keys are redacted from diagnostics, but they should still never be posted in public issues.
 
-![Groq reauthentication flow](images/groq-reauth-flow.png)
+<a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
 
 ## Cannot connect
 
@@ -48,7 +48,7 @@ If a model is missing:
 - use `groq.list_models` with refresh enabled to inspect the account model list
 - retry setup later if Groq model discovery is temporarily unavailable
 
-![List models action](images/list-models-action.png)
+<a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
 
 ## Service or entity is missing
 
@@ -101,7 +101,7 @@ Download diagnostics from the Groq integration page when reporting issues.
 
 Diagnostics include setup options, enabled service types, selected models, and runtime configuration. API keys are redacted.
 
-![Download diagnostics](images/download-diagnostics.png)
+<a href="images/download-diagnostics.png" target="_blank" rel="noopener"><img src="images/download-diagnostics.png" alt="Groq integration menu showing Download diagnostics" width="280"></a>
 
 ## Support and issue reporting
 

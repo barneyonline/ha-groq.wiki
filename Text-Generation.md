@@ -30,7 +30,7 @@ Use this page for Assist, AI Tasks, direct response services, structured outputs
 
 | View | Screenshot |
 | --- | --- |
-| Basic Text Generation setup | <a href="images/text-generation-setup-basic.png" target="_blank" rel="noopener"><img src="images/text-generation-setup-basic.png" alt="Text Generation setup basic options" width="420"></a> |
+| Basic Text Generation setup | <a href="images/add-text-generation-service.png" target="_blank" rel="noopener"><img src="images/add-text-generation-service.png" alt="Text Generation setup basic options" width="420"></a> |
 | Advanced Text Generation setup | <a href="images/text-generation-setup-advanced.png" target="_blank" rel="noopener"><img src="images/text-generation-setup-advanced.png" alt="Text Generation setup advanced options" width="420"></a> |
 | Generated Conversation and AI Task entities | <a href="images/text-generation-entities.png" target="_blank" rel="noopener"><img src="images/text-generation-entities.png" alt="Text Generation entities" width="420"></a> |
 
@@ -97,7 +97,7 @@ data:
 response_variable: groq_structured
 ```
 
-![Generate text action](images/generate-text-action.png)
+<a href="images/generate-text-action.png" target="_blank" rel="noopener"><img src="images/generate-text-action.png" alt="Generate Text action" width="640"></a>
 
 ## Advanced request options
 

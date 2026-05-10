@@ -58,8 +58,7 @@ Each service has a friendly name. Home Assistant uses that name for generated en
 
 | Step | Screenshot |
 | --- | --- |
-| Open the Groq integration page. | <a href="images/groq-integration-entry.png" target="_blank" rel="noopener"><img src="images/groq-integration-entry.png" alt="Groq integration entry" width="420"></a> |
-| Choose a service-specific add button. | <a href="images/add-service-buttons.png" target="_blank" rel="noopener"><img src="images/add-service-buttons.png" alt="Groq service subentry buttons" width="420"></a> |
+| Open the Groq integration page and use the service buttons at the top of the page. | <a href="images/add-service-buttons.png" target="_blank" rel="noopener"><img src="images/add-service-buttons.png" alt="Groq integration service buttons" width="420"></a> |
 | Complete the service setup form. | <a href="images/add-text-generation-service.png" target="_blank" rel="noopener"><img src="images/add-text-generation-service.png" alt="Text Generation service setup form" width="420"></a> |
 
 ## Model discovery
@@ -70,13 +69,13 @@ Built-in model lists are used as a fallback when discovery is unavailable. Becau
 
 Use `groq.list_models` from Developer Tools -> Actions when you need to inspect model data for a configured account.
 
-![List models action](images/list-models-action.png)
+<a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
 
 ## Reauthentication
 
 If Groq reports that credentials are invalid, Home Assistant starts a reauthentication flow. Enter a new API key to keep existing services attached to the same account entry.
 
-![Groq reauthentication flow](images/groq-reauth-flow.png)
+<a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
 
 ## Related pages
 

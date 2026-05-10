@@ -63,8 +63,8 @@ The first setup flow creates a Groq account entry. Service-specific behavior is 
 | Step | Screenshot |
 | --- | --- |
 | 1. Enter a friendly Groq account name and API key. | <a href="images/add-integration-account.png" target="_blank" rel="noopener"><img src="images/add-integration-account.png" alt="Groq account setup form" width="420"></a> |
-| 2. Open the created Groq integration entry. | <a href="images/groq-integration-entry.png" target="_blank" rel="noopener"><img src="images/groq-integration-entry.png" alt="Groq integration entry" width="420"></a> |
-| 3. Choose the service button you want to add: Text Generation, Speech-to-Text, Text-to-Speech, or Image Recognition. | <a href="images/add-service-buttons.png" target="_blank" rel="noopener"><img src="images/add-service-buttons.png" alt="Groq service subentry buttons" width="420"></a> |
+| 2. Open the created Groq integration entry and use the service buttons at the top of the page. | <a href="images/add-service-buttons.png" target="_blank" rel="noopener"><img src="images/add-service-buttons.png" alt="Groq integration service buttons" width="420"></a> |
+| 3. Choose the service button you want to add: Text Generation, Speech-to-Text, Text-to-Speech, or Image Recognition. | <a href="images/add-text-generation-service.png" target="_blank" rel="noopener"><img src="images/add-text-generation-service.png" alt="Text Generation service setup form" width="420"></a> |
 
 Use [Account and Service Setup](Account-and-Service-Setup) for service names, multiple accounts, model discovery, and reauthentication.
 

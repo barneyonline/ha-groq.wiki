@@ -31,7 +31,7 @@ Speech-to-Text services create Home Assistant STT entities for voice pipelines.
 
 After creating a Speech-to-Text service, select the generated Groq STT entity in a Home Assistant voice pipeline.
 
-![Voice pipeline using Groq STT](images/speech-to-text-voice-pipeline.png)
+<a href="images/speech-to-text-voice-pipeline.png" target="_blank" rel="noopener"><img src="images/speech-to-text-voice-pipeline.png" alt="Voice pipeline using Groq Speech-to-Text and Text-to-Speech" width="420"></a>
 
 ## Transcribe audio action
 
@@ -49,7 +49,7 @@ response_variable: groq_transcript
 
 You can also use `audio_path` for an allowlisted local path.
 
-![Transcribe audio action](images/transcribe-audio-action.png)
+<a href="images/transcribe-audio-action.png" target="_blank" rel="noopener"><img src="images/transcribe-audio-action.png" alt="Transcribe Audio action" width="640"></a>
 
 ## Language hints
 
