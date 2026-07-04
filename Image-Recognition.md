@@ -27,11 +27,12 @@ Use this page to configure Groq Image Recognition services for camera snapshots,
 
 ## Analyze image action
 
-Use `groq.analyze_image` when you want the model to answer a question about an image.
+Use `groq.analyze_image` when you want the model to answer a question about an image. The action requires the Image Recognition `service_id`.
 
 ```yaml
 action: groq.analyze_image
 data:
+  service_id: Front Camera Vision
   prompt: Describe anything unusual in this camera image.
   camera_entity_id: camera.front_yard
   model: meta-llama/llama-4-scout-17b-16e-instruct
@@ -43,6 +44,7 @@ You can also pass an image URL:
 ```yaml
 action: groq.analyze_image
 data:
+  service_id: Front Camera Vision
   prompt: Describe anything unusual in this camera image.
   image_url: https://example.com/snapshot.jpg
 response_variable: groq_image
@@ -50,11 +52,12 @@ response_variable: groq_image
 
 ## Extract text action
 
-Use `groq.extract_text_from_image` when you want OCR-style output from the configured Image Recognition service.
+Use `groq.extract_text_from_image` when you want OCR-style output from the configured Image Recognition service. The action requires the Image Recognition `service_id`.
 
 ```yaml
 action: groq.extract_text_from_image
 data:
+  service_id: Entry OCR
   camera_entity_id: camera.entry_table
   prompt: Extract all visible text. Return only the text.
 response_variable: groq_ocr
@@ -80,7 +83,10 @@ Provide one image source per call.
 The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs:
 
 - `meta-llama/llama-4-scout-17b-16e-instruct`
+- `qwen/qwen3.6-27b`
 - `meta-llama/llama-4-maverick-17b-128e-instruct`
+
+The model registry also detects Qwen vision models with `qwen/qwen3.6-` IDs and vision-capability metadata returned by Groq model discovery.
 
 ## Related pages
 

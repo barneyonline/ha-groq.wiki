@@ -35,7 +35,7 @@ After creating a Speech-to-Text service, select the generated Groq STT entity in
 
 ## Transcribe audio action
 
-Use `groq.transcribe_audio` from Developer Tools -> Actions, scripts, or automations when you want to transcribe an audio file outside the normal voice pipeline.
+Use `groq.transcribe_audio` from Developer Tools -> Actions, scripts, or automations when you want to transcribe an audio file outside the normal voice pipeline. The action requires the Speech-to-Text `service_id`.
 
 ```yaml
 action: groq.transcribe_audio

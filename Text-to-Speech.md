@@ -8,7 +8,8 @@ Use this page to configure Groq Text-to-Speech entities backed by Orpheus models
 - [Speak action](#speak-action)
 - [Voices](#voices)
 - [Vocal directions](#vocal-directions)
-- [Audio normalization](#audio-normalization)
+- [Playback format and audio processing](#playback-format-and-audio-processing)
+- [Long TTS](#long-tts)
 - [Free-tier protection](#free-tier-protection)
 - [Built-in fallback models](#built-in-fallback-models)
 - [Related pages](#related-pages)
@@ -23,7 +24,8 @@ Text-to-Speech services create Home Assistant TTS entities.
 4. Select a Groq speech model.
 5. Select a voice for that model.
 6. Optionally choose a default vocal direction.
-7. Optionally enable audio normalization.
+7. Choose a playback format.
+8. Optionally enable audio normalization or Long TTS if `ffmpeg` is available.
 
 | View | Screenshot |
 | --- | --- |
@@ -45,6 +47,7 @@ data:
   options:
     voice: hannah
     vocal_directions: calm
+    response_format: mp3
 ```
 
 <a href="images/tts-speak-action.png" target="_blank" rel="noopener"><img src="images/tts-speak-action.png" alt="Speak action using text-to-speech" width="640"></a>
@@ -84,17 +87,27 @@ Vocal directions control delivery style. Built-in presets include:
 - `whisper`
 - `dramatic`
 
-You can also type a custom vocal direction in supported flows.
+You can also type a custom vocal direction in supported flows. Vocal directions must be a single word. Choose `None` or clear the field to remove a default direction.
 
-## Audio normalization
+## Playback format and audio processing
 
-Audio normalization converts generated output to normalized MP3 using `ffmpeg`. Enable it when you want more consistent loudness on small speakers.
+Groq Orpheus requests are made as WAV. Home Assistant can serve the result as:
 
-The Home Assistant host must have `ffmpeg` available for normalization. If normalized TTS fails, disable audio normalization and test basic TTS before checking the host `ffmpeg` installation.
+- `wav`: default, no conversion unless other audio processing is enabled.
+- `mp3`: safest choice for most speakers, including HomePod and Apple TV targets.
+- `flac`: lossless playback for supported speakers.
+
+MP3 and FLAC playback use `ffmpeg`. Audio normalization also uses `ffmpeg` and can make generated audio more consistent on small speakers. If processed TTS fails, switch playback format to WAV, disable audio normalization and Long TTS, then check the host `ffmpeg` installation.
+
+## Long TTS
+
+Long TTS splits announcements that exceed the Groq Orpheus single-request limit into multiple chunks, sends them sequentially, and stitches the audio with `ffmpeg`.
+
+Enable Long TTS only when you need longer announcements. It uses more CPU and more Groq request quota than a normal `tts.speak` call.
 
 ## Free-tier protection
 
-The integration includes a local free-tier protection option for built-in Orpheus limits. This is a conservative local guard and does not replace Groq account-side rate limits.
+The integration includes a local free-tier protection option for built-in Orpheus request, token, and character limits. This is a conservative local guard and does not replace Groq account-side rate limits.
 
 ## Built-in fallback models
 

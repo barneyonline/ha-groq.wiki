@@ -43,8 +43,10 @@ Important modules:
 - `conversation.py`: Text Generation and Assist support
 - `ai_task.py`: AI Task support
 - `stt.py`: Speech-to-Text entity
-- `tts.py`: Text-to-Speech entity and audio processing
-- `tts_engine.py`: TTS API adapter
+- `tts.py`: Text-to-Speech entity, Long TTS, playback conversion, and audio processing
+- `compound_tools.py`: Compound built-in tool allow-list validation
+- `prompt_cache.py`: local text-generation response cache
+- `repairs.py`: Home Assistant repair flow support
 - `diagnostics.py`: redacted diagnostics
 
 Tests live under `tests/components/groq/`.
@@ -68,7 +70,7 @@ scripts/test python -m pytest tests/components/groq -q
 ```bash
 scripts/test python scripts/validate_quality_scale.py
 scripts/test python scripts/importtime_profile.py --strict-integration-warnings
-scripts/test python -m pytest --cov=custom_components.groq --cov-report=term-missing --cov-fail-under=80 -q
+scripts/test python -m pytest --cov=custom_components.groq --cov-report=term-missing --cov-fail-under=100 -q
 ```
 
 ## Development notes

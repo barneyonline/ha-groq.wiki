@@ -14,7 +14,7 @@ Use this page for first install, updates, initial account setup, and the screens
 
 ## Quick start
 
-1. Install Groq through HACS as a custom repository, or copy `custom_components/groq` manually.
+1. Install Groq through HACS, or copy `custom_components/groq` manually.
 2. Restart Home Assistant.
 3. Add the **Groq** integration from Settings -> Devices and services -> Add integration.
 4. Enter a friendly account name and a Groq API key from the [Groq Console](https://console.groq.com/).
@@ -22,10 +22,10 @@ Use this page for first install, updates, initial account setup, and the screens
 
 ## Requirements and compatibility
 
-- A recent Home Assistant version with config subentry support.
+- Home Assistant `2026.6.0` or newer.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
-- `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization.
+- `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or MP3/FLAC playback output.
 
 ## Installation
 
@@ -33,10 +33,11 @@ Use this page for first install, updates, initial account setup, and the screens
 
 | Step | Screenshot |
 | --- | --- |
-| 1. In Home Assistant, open HACS -> Integrations -> Custom repositories. Add `https://github.com/barneyonline/ha-groq` as an **Integration** repository. | <a href="images/hacs-custom-repository.png" target="_blank" rel="noopener"><img src="images/hacs-custom-repository.png" alt="HACS custom repository dialog for Groq" width="420"></a> |
-| 2. Open the Groq repository entry in HACS and download it. | <a href="images/hacs-download-groq.png" target="_blank" rel="noopener"><img src="images/hacs-download-groq.png" alt="HACS Groq download dialog" width="420"></a> |
-| 3. Restart Home Assistant when HACS prompts you. | <a href="images/hacs-restart-required.png" target="_blank" rel="noopener"><img src="images/hacs-restart-required.png" alt="HACS restart required prompt" width="420"></a> |
-| 4. Go to Settings -> Devices and services -> Add integration and select **Groq**. | <a href="images/add-integration-select-groq.png" target="_blank" rel="noopener"><img src="images/add-integration-select-groq.png" alt="Add integration dialog showing Groq" width="420"></a> |
+| 1. In Home Assistant, open HACS -> Integrations, search for **Groq**, open the Groq repository entry, and download it. | <a href="images/hacs-download-groq.png" target="_blank" rel="noopener"><img src="images/hacs-download-groq.png" alt="HACS Groq download dialog" width="420"></a> |
+| 2. Restart Home Assistant when HACS prompts you. | <a href="images/hacs-restart-required.png" target="_blank" rel="noopener"><img src="images/hacs-restart-required.png" alt="HACS restart required prompt" width="420"></a> |
+| 3. Go to Settings -> Devices and services -> Add integration and select **Groq**. | <a href="images/add-integration-select-groq.png" target="_blank" rel="noopener"><img src="images/add-integration-select-groq.png" alt="Add integration dialog showing Groq" width="420"></a> |
+
+Groq is available in the default HACS repository list. You only need to add `https://github.com/barneyonline/ha-groq` as a custom repository if you are testing an unreleased branch or HACS cannot find the default entry.
 
 ### Alternative: Manual copy
 
@@ -74,7 +75,7 @@ When installed through HACS, update the integration from HACS and restart Home A
 
 For manual installs, replace the `custom_components/groq` directory with the updated version and restart Home Assistant.
 
-After updating, review your service entries if release notes mention model, capability, or option changes.
+After updating, review your service entries if release notes mention model, capability, action target, or option changes.
 
 ## Removing the integration
 

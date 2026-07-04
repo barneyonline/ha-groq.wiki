@@ -1,12 +1,13 @@
 <img src="images/banners/account-and-service-setup.png" alt="Account and Service Setup banner" width="100%">
 
-Use this page to understand Groq account entries, service subentries, model discovery, and reauthentication.
+Use this page to understand Groq account entries, service subentries, explicit action targets, model discovery, and reauthentication.
 
 ## Contents
 
 - [Account entry](#account-entry)
 - [Multiple accounts](#multiple-accounts)
 - [Service entries](#service-entries)
+- [Action targets](#action-targets)
 - [Model discovery](#model-discovery)
 - [Reauthentication](#reauthentication)
 - [Related pages](#related-pages)
@@ -47,7 +48,7 @@ After adding an account, open the Groq integration page and choose one of the se
 - **Add Text-to-Speech**
 - **Add Image Recognition**
 
-Each service has a friendly name. Home Assistant uses that name for generated entities and for selecting defaults when service calls do not explicitly name a Groq account or service.
+Each service has a friendly name. Home Assistant uses that name for generated entities and for selecting explicit action targets.
 
 | Service type | Home Assistant surface | Main guide |
 | --- | --- | --- |
@@ -61,13 +62,24 @@ Each service has a friendly name. Home Assistant uses that name for generated en
 | Open the Groq integration page and use the service buttons at the top of the page. | <a href="images/add-service-buttons.png" target="_blank" rel="noopener"><img src="images/add-service-buttons.png" alt="Groq integration service buttons" width="420"></a> |
 | Complete the service setup form. | <a href="images/add-text-generation-service.png" target="_blank" rel="noopener"><img src="images/add-text-generation-service.png" alt="Text Generation service setup form" width="420"></a> |
 
+## Action targets
+
+Groq response actions require explicit targets so automations keep using the intended account or configured service as you add more Groq entries.
+
+| Action type | Required target | Examples |
+| --- | --- | --- |
+| Service-level actions | `service_id` | `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, `groq.transcribe_audio` |
+| Account-level actions | `config_entry_id` | `groq.clear_cache`, `groq.list_models` |
+
+Home Assistant's action selector stores the stable service target. YAML also accepts the friendly service name when it uniquely matches one configured Groq service of that type. If multiple services have the same name, rename them or use the action selector so the stored target is unambiguous.
+
 ## Model discovery
 
 During service setup, the integration asks Groq for active models available to the selected API key and filters them by service type.
 
-Built-in model lists are used as a fallback when discovery is unavailable. Because Groq model availability can change, the list shown in your setup flow may differ from the built-in fallback list.
+Built-in model lists are used as a fallback when discovery is unavailable. A successful Groq model refresh replaces stale built-in metadata, so newly visible models can appear and removed models stop passing runtime validation.
 
-Use `groq.list_models` from Developer Tools -> Actions when you need to inspect model data for a configured account.
+Use `groq.list_models` from Developer Tools -> Actions when you need to inspect model data for a configured account. Select the Groq account with `config_entry_id`; enable `refresh` when you want Home Assistant to ask Groq for a fresh model list.
 
 <a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
 

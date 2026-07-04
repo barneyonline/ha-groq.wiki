@@ -1,6 +1,6 @@
 <img src="images/banners/text-generation.png" alt="Text Generation banner" width="100%">
 
-Use this page for Assist, AI Tasks, direct response services, structured outputs, reasoning-capable models, prompt caching, and Groq Compound models.
+Use this page for Assist, AI Tasks, Home Assistant LLM tools, direct response actions, structured outputs, reasoning-capable models, prompt caching, and Groq Compound models.
 
 ## Contents
 
@@ -16,9 +16,9 @@ Use this page for Assist, AI Tasks, direct response services, structured outputs
 
 - Use the generated Conversation entity with Assist.
 - Use the generated AI Task entity for data generation.
-- Call `groq.generate_text` from scripts and automations.
+- Call `groq.generate_text` from scripts and automations with an explicit Text Generation `service_id`.
 - Call `groq.generate_structured` when an automation needs JSON that follows a schema.
-- Use `groq.clear_cache` when cached text-generation responses need to be cleared for an account.
+- Use `groq.clear_cache` with an explicit Groq account `config_entry_id` when cached text-generation responses need to be cleared.
 
 ## Setup
 
@@ -26,7 +26,7 @@ Use this page for Assist, AI Tasks, direct response services, structured outputs
 2. Choose **Add Text Generation**.
 3. Enter a friendly service name.
 4. Select a compatible Groq chat model.
-5. Configure defaults such as system prompt, temperature, token limits, streaming, reasoning, structured output, prompt caching, and free-tier protection.
+5. Configure defaults such as system prompt, Home Assistant LLM API access, temperature, token limits, streaming, reasoning, structured output, prompt caching, Compound built-in tools, and free-tier protection.
 
 | View | Screenshot |
 | --- | --- |
@@ -38,11 +38,11 @@ Use this page for Assist, AI Tasks, direct response services, structured outputs
 
 | Surface | Use it for |
 | --- | --- |
-| Conversation entity | Home Assistant Assist conversations backed by the configured Groq service. |
-| AI Task entity | Home Assistant data-generation tasks that can use structured schemas when available. |
-| `groq.generate_text` | Direct text generation from scripts, automations, dashboards, or Developer Tools -> Actions. |
-| `groq.generate_structured` | Text generation with an optional JSON Schema and strict structured-output mode. |
-| `groq.clear_cache` | Clear cached text-generation responses for a Groq account. |
+| Conversation entity | Home Assistant Assist conversations backed by the configured Groq service. Can use selected Home Assistant LLM APIs on models that support tool calls. |
+| AI Task entity | Home Assistant data-generation tasks that can use structured schemas, image attachments, and Home Assistant tools when available. |
+| `groq.generate_text` | Direct text generation from scripts, automations, dashboards, or Developer Tools -> Actions. Requires `service_id`. |
+| `groq.generate_structured` | Text generation with an optional JSON Schema and strict structured-output mode. Requires `service_id`. |
+| `groq.clear_cache` | Clear cached text-generation responses for a Groq account. Requires `config_entry_id`. |
 
 ## Service calls
 
@@ -51,6 +51,7 @@ Use this page for Assist, AI Tasks, direct response services, structured outputs
 ```yaml
 action: groq.generate_text
 data:
+  service_id: Home Summary
   prompt: Summarize the current home status for a dashboard notification.
   model: llama-3.1-8b-instant
   temperature: 0.2
@@ -59,7 +60,7 @@ response_variable: groq_text
 
 ### Select a named service
 
-If you have more than one Groq account or more than one Text Generation service, select the target account or service explicitly.
+The `service_id` field is required for Text Generation response actions.
 
 ```yaml
 action: groq.generate_text
@@ -76,6 +77,7 @@ Use `groq.generate_structured` when you want the response to follow a JSON Schem
 ```yaml
 action: groq.generate_structured
 data:
+  service_id: Home Summary
   prompt: Extract the room, device, and requested action from "turn off the kitchen lights".
   model: openai/gpt-oss-20b
   strict: true
@@ -114,6 +116,7 @@ The Text Generation setup flow and services support:
 - streaming Assist responses
 - reasoning effort, reasoning format, and include-reasoning for supported models
 - prompt caching for supported models
+- Compound built-in tools for `groq/compound` and `groq/compound-mini`
 - structured outputs for supported models
 - additional request body options
 
@@ -122,6 +125,7 @@ Use `request_body_options` for Groq chat completion fields that are not exposed 
 ```yaml
 action: groq.generate_text
 data:
+  service_id: Bedtime Writer
   prompt: Create a short goodnight message.
   model: openai/gpt-oss-20b
   request_body_options:
@@ -131,7 +135,21 @@ data:
 response_variable: groq_text
 ```
 
-Reasoning, prompt caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+Reasoning, prompt caching, structured-output controls, and Home Assistant tool calls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+
+### Compound built-in tools
+
+Compound built-in tools are opt-in for `groq/compound` and `groq/compound-mini`. Leave the option empty to send an explicit empty allow-list and block Groq server-side web search, website visits, browser automation, code execution, and Wolfram Alpha.
+
+Supported built-in tool IDs are:
+
+- `web_search`
+- `visit_website`
+- `browser_automation`
+- `code_interpreter`
+- `wolfram_alpha`
+
+`browser_automation` requires `web_search`. Enabling `visit_website`, `browser_automation`, or `wolfram_alpha` requests Groq's latest Compound system version.
 
 ## Built-in fallback models
 

@@ -8,8 +8,9 @@ Use this page to diagnose authentication failures, missing services or models, c
 - [Cannot connect](#cannot-connect)
 - [Model is missing](#model-is-missing)
 - [Service or entity is missing](#service-or-entity-is-missing)
+- [Action target is missing](#action-target-is-missing)
 - [Unsupported option](#unsupported-option)
-- [Text-to-Speech audio normalization fails](#text-to-speech-audio-normalization-fails)
+- [Text-to-Speech audio processing fails](#text-to-speech-audio-processing-fails)
 - [Rate limits](#rate-limits)
 - [Diagnostics](#diagnostics)
 - [Support and issue reporting](#support-and-issue-reporting)
@@ -45,7 +46,7 @@ If a model is missing:
 
 - confirm the model is available to your Groq account
 - confirm the model supports the service type you are adding
-- use `groq.list_models` with refresh enabled to inspect the account model list
+- use `groq.list_models` with `config_entry_id` selected and `refresh` enabled to inspect the account model list
 - retry setup later if Groq model discovery is temporarily unavailable
 
 <a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
@@ -68,21 +69,30 @@ If the expected entity or service target is missing:
 | TTS entity for `tts.speak` | Text-to-Speech |
 | `groq.analyze_image` or `groq.extract_text_from_image` defaults | Image Recognition |
 
+## Action target is missing
+
+Groq response actions require explicit targets. If an automation that used to work starts failing after updating:
+
+- add `service_id` to service-level actions: `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, and `groq.transcribe_audio`
+- add `config_entry_id` to account-level actions: `groq.clear_cache` and `groq.list_models`
+- use Developer Tools -> Actions to pick the configured Groq service or account when you are unsure of the exact target value
+
 ## Unsupported option
 
 Reasoning, prompt caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
 
 For image, speech, and TTS services, the setup flow filters model choices by service type. If a manually entered model fails, verify it supports the selected Groq endpoint.
 
-## Text-to-Speech audio normalization fails
+## Text-to-Speech audio processing fails
 
-Audio normalization requires `ffmpeg` on the Home Assistant host.
+Audio normalization, Long TTS, MP3 playback output, and FLAC playback output require `ffmpeg` on the Home Assistant host.
 
-If normalized TTS fails:
+If processed TTS fails:
 
-1. Disable audio normalization and test basic TTS.
-2. Confirm `ffmpeg` is installed and available to Home Assistant.
-3. Check Home Assistant logs for process errors.
+1. Choose WAV playback output.
+2. Disable audio normalization and Long TTS.
+3. Confirm `ffmpeg` is installed and available to Home Assistant.
+4. Check Home Assistant logs for process errors.
 
 ## Rate limits
 
