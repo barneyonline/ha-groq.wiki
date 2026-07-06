@@ -85,12 +85,12 @@ For image, speech, and TTS services, the setup flow filters model choices by ser
 
 ## Text-to-Speech audio processing fails
 
-Audio normalization, Long TTS, MP3 playback output, and FLAC playback output require `ffmpeg` on the Home Assistant host.
+Direct single-part TTS output can use Groq-generated WAV, MP3, FLAC, OGG, or MULAW audio without `ffmpeg`. Audio normalization, Long TTS stitching, and processed playback conversion require `ffmpeg` on the Home Assistant host.
 
 If processed TTS fails:
 
-1. Choose WAV playback output.
-2. Disable audio normalization and Long TTS.
+1. Disable audio normalization and Long TTS.
+2. Try a short `tts.speak` message with a direct Groq output format.
 3. Confirm `ffmpeg` is installed and available to Home Assistant.
 4. Check Home Assistant logs for process errors.
 

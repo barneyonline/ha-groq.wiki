@@ -54,7 +54,7 @@ Each service has a friendly name. Home Assistant uses that name for generated en
 | --- | --- | --- |
 | Text Generation | Conversation entity, AI Task entity, `groq.generate_text`, `groq.generate_structured` | [Text Generation](Text-Generation) |
 | Speech-to-Text | STT entity for voice pipelines, `groq.transcribe_audio` | [Speech-to-Text](Speech-to-Text) |
-| Text-to-Speech | TTS entity for `tts.speak` | [Text-to-Speech](Text-to-Speech) |
+| Text-to-Speech | TTS entity for `tts.speak`, output format, sample rate, speed, audio processing, Long TTS | [Text-to-Speech](Text-to-Speech) |
 | Image Recognition | `groq.analyze_image`, `groq.extract_text_from_image` | [Image Recognition](Image-Recognition) |
 
 | Step | Screenshot |

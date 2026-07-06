@@ -25,7 +25,8 @@ Text-to-Speech services create Home Assistant TTS entities.
 5. Select a voice for that model.
 6. Optionally choose a default vocal direction.
 7. Choose a playback format.
-8. Optionally enable audio normalization or Long TTS if `ffmpeg` is available.
+8. Optionally set a sample rate and playback speed.
+9. Optionally enable audio normalization or Long TTS if `ffmpeg` is available.
 
 | View | Screenshot |
 | --- | --- |
@@ -48,6 +49,8 @@ data:
     voice: hannah
     vocal_directions: calm
     response_format: mp3
+    sample_rate: 44100
+    speed: 1.0
 ```
 
 <a href="images/tts-speak-action.png" target="_blank" rel="noopener"><img src="images/tts-speak-action.png" alt="Speak action using text-to-speech" width="640"></a>
@@ -91,19 +94,35 @@ You can also type a custom vocal direction in supported flows. Vocal directions 
 
 ## Playback format and audio processing
 
-Groq Orpheus requests are made as WAV. Home Assistant can serve the result as:
+Groq Orpheus can generate these output formats:
 
-- `wav`: default, no conversion unless other audio processing is enabled.
+- `wav`: default and widest compatibility inside Home Assistant.
 - `mp3`: safest choice for most speakers, including HomePod and Apple TV targets.
 - `flac`: lossless playback for supported speakers.
+- `ogg`: compressed Ogg playback for supported speakers.
+- `mulaw`: telephony-style mu-law output.
 
-MP3 and FLAC playback use `ffmpeg`. Audio normalization also uses `ffmpeg` and can make generated audio more consistent on small speakers. If processed TTS fails, switch playback format to WAV, disable audio normalization and Long TTS, then check the host `ffmpeg` installation.
+For a single-part announcement without audio normalization, the integration asks Groq for the selected format directly. Audio normalization and Long TTS use `ffmpeg`; when either is enabled, the integration asks Groq for WAV audio, then uses `ffmpeg` to normalize, stitch, or convert the final playback output.
+
+Sample rate is optional. Leave it unset to use Groq's model default or the integration playback profile. Supported sample rates are:
+
+- `8000`
+- `16000`
+- `22050`
+- `24000`
+- `32000`
+- `44100`
+- `48000`
+
+Speed is optional. Use `1.0` for normal playback. Supported values are `0.5` through `5`.
+
+If processed TTS fails, use a direct single-part output without audio normalization, disable Long TTS, then check the host `ffmpeg` installation.
 
 ## Long TTS
 
 Long TTS splits announcements that exceed the Groq Orpheus single-request limit into multiple chunks, sends them sequentially, and stitches the audio with `ffmpeg`.
 
-Enable Long TTS only when you need longer announcements. It uses more CPU and more Groq request quota than a normal `tts.speak` call.
+Enable Long TTS only when you need longer announcements. It uses more CPU and more Groq request quota than a normal `tts.speak` call. Without Long TTS, overly long TTS messages are blocked locally before they are sent to Groq.
 
 ## Free-tier protection
 

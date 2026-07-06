@@ -64,6 +64,7 @@ Built-in language options include:
 - Italian: `it-IT`
 - Portuguese: `pt-PT`
 - Dutch: `nl-NL`
+- Indonesian: `id-ID`
 - Japanese: `ja-JP`
 - Korean: `ko-KR`
 - Chinese: `zh-CN`

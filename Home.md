@@ -15,7 +15,7 @@ Use this wiki to install the Groq integration, add named AI services, choose the
 | Add an API key and named service entries | [Account and Service Setup](Account-and-Service-Setup) |
 | Use Assist, AI Tasks, Home Assistant tools, response actions, structured outputs, reasoning, prompt caching, or Compound built-in tools | [Text Generation](Text-Generation) |
 | Use Groq in a Home Assistant voice pipeline | [Speech-to-Text](Speech-to-Text) |
-| Generate speech through `tts.speak`, including Long TTS and playback format conversion | [Text-to-Speech](Text-to-Speech) |
+| Generate speech through `tts.speak`, including Groq output formats, sample rate, speed, and Long TTS | [Text-to-Speech](Text-to-Speech) |
 | Analyze camera snapshots, media images, local images, image URLs, OCR prompts, or Qwen vision models | [Image Recognition](Image-Recognition) |
 | Fix auth, model, rate-limit, TTS, or diagnostics issues | [Troubleshooting](Troubleshooting) |
 | Run tests or contribute changes | [Development](Development) |
@@ -33,7 +33,7 @@ Use this wiki to install the Groq integration, add named AI services, choose the
 - Home Assistant `2026.6.0` or newer.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
-- Optional: `ffmpeg` on the Home Assistant host if you enable TTS audio normalization, Long TTS, or MP3/FLAC playback output.
+- Optional: `ffmpeg` on the Home Assistant host if you enable TTS audio normalization, Long TTS, or processed playback conversion.
 
 ## Action targets
 

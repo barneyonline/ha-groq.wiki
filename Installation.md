@@ -25,7 +25,7 @@ Use this page for first install, updates, initial account setup, and the screens
 - Home Assistant `2026.6.0` or newer.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
-- `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or MP3/FLAC playback output.
+- `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or processed playback conversion.
 
 ## Installation
 
