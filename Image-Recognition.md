@@ -71,12 +71,16 @@ The image actions support these input sources:
 
 | Input | Use it for | Notes |
 | --- | --- | --- |
-| `camera_entity_id` | Current Home Assistant camera snapshot | Best for automations and security/event workflows. |
-| `image_file` | Home Assistant media image | Use the media selector from Developer Tools -> Actions. |
-| `image_path` | Advanced local file path | The path must be allowed in Home Assistant `allowlist_external_dirs`. |
+| `camera_entity_id` | Current Home Assistant camera snapshot | Honors the invoking user's entity read permissions. |
+| `image_file` | Home Assistant media image | Requires administrator access. Use the media selector from Developer Tools -> Actions. |
+| `image_path` | Optional local file path | Requires administrator access and a path allowed in Home Assistant `allowlist_external_dirs`. |
 | `image_url` | Public or data URL | Useful for webhook or externally hosted snapshots. |
 
 Provide one image source per call.
+
+Camera snapshots, local image reads, and inline image data are limited to 20 MiB per action. Assist and AI Task image attachments have separate limits: at most four attachments, 10 MiB per attachment, and 20 MiB combined.
+
+Image Recognition devices also offer optional [usage sensors](Usage-and-Diagnostics) for completed image analysis and OCR requests, token usage, and response time.
 
 ## Built-in fallback models
 

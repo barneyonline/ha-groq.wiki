@@ -2,6 +2,8 @@
 
 Use this wiki to install the Groq integration, add named AI services, choose the right Home Assistant surface, and troubleshoot Groq API or model issues.
 
+This wiki covers [v2.0.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.0.0), released on 5 September 2026. See [Release Notes](Release-Notes) for changes since PR #33 and upgrade guidance.
+
 > [!IMPORTANT]
 > This is an unofficial community project. It is not affiliated with, endorsed by, or supported by Groq.
 >
@@ -13,11 +15,12 @@ Use this wiki to install the Groq integration, add named AI services, choose the
 | --- | --- |
 | Install through HACS or manually | [Installation](Installation) |
 | Add an API key and named service entries | [Account and Service Setup](Account-and-Service-Setup) |
-| Use Assist, AI Tasks, Home Assistant tools, response actions, structured outputs, reasoning, prompt caching, or Compound built-in tools | [Text Generation](Text-Generation) |
-| Use Groq in a Home Assistant voice pipeline | [Speech-to-Text](Speech-to-Text) |
+| Use Assist, AI Tasks, streaming tools, browser search, citations, structured outputs, or local response caching | [Text Generation](Text-Generation) |
+| Use voice pipelines, transcribe with timestamps, or translate recorded speech into English | [Speech-to-Text](Speech-to-Text) |
 | Generate speech through `tts.speak`, including Groq output formats, sample rate, speed, and Long TTS | [Text-to-Speech](Text-to-Speech) |
 | Analyze camera snapshots, media images, local images, image URLs, OCR prompts, or Qwen vision models | [Image Recognition](Image-Recognition) |
 | Fix auth, model, rate-limit, TTS, or diagnostics issues | [Troubleshooting](Troubleshooting) |
+| Enable request, token, response-time, and provider-cache sensors | [Usage and Diagnostics](Usage-and-Diagnostics) |
 | Run tests or contribute changes | [Development](Development) |
 
 ## Release links
@@ -50,6 +53,7 @@ Groq response actions require explicit targets. Use `service_id` for service-lev
 - [Speech-to-Text](Speech-to-Text)
 - [Text-to-Speech](Text-to-Speech)
 - [Image Recognition](Image-Recognition)
+- [Usage and Diagnostics](Usage-and-Diagnostics)
 
 ## Troubleshoot
 
@@ -58,3 +62,4 @@ Groq response actions require explicit targets. Use `service_id` for service-lev
 ## Technical and development
 
 - [Development](Development)
+- [Release Notes](Release-Notes)

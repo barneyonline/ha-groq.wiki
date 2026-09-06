@@ -5,11 +5,14 @@ Use this page to diagnose authentication failures, missing services or models, c
 ## Contents
 
 - [Authentication issues](#authentication-issues)
+- [Home Assistant 2026.9 setup failure](#home-assistant-20269-setup-failure)
 - [Cannot connect](#cannot-connect)
 - [Model is missing](#model-is-missing)
 - [Service or entity is missing](#service-or-entity-is-missing)
+- [Assist cannot control the home](#assist-cannot-control-the-home)
 - [Action target is missing](#action-target-is-missing)
 - [Unsupported option](#unsupported-option)
+- [Image or audio access fails](#image-or-audio-access-fails)
 - [Text-to-Speech audio processing fails](#text-to-speech-audio-processing-fails)
 - [Rate limits](#rate-limits)
 - [Diagnostics](#diagnostics)
@@ -27,7 +30,13 @@ If setup fails with an authentication error:
 
 API keys are redacted from diagnostics, but they should still never be posted in public issues.
 
+Runtime credential failures also start reauthentication. Known organization or project model-permission errors instead create a model-specific repair: check that model's permissions in Groq Console before replacing a working key. Matching successful requests or removal of obsolete configuration clears the relevant recoverable repair without clearing other services' issues.
+
 <a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
+
+## Home Assistant 2026.9 setup failure
+
+If logs show `ModuleNotFoundError: No module named 'voluptuous_openapi'`, update Groq to v1.4.4 or newer and restart Home Assistant. That release restored Home Assistant 2026.9 support while retaining compatibility with older supported releases. The integration selects the serializer appropriate to Home Assistant's schema type; manually installing the legacy package is not the fix.
 
 ## Cannot connect
 
@@ -49,11 +58,15 @@ If a model is missing:
 - use `groq.list_models` with `config_entry_id` selected and `refresh` enabled to inspect the account model list
 - retry setup later if Groq model discovery is temporarily unavailable
 
+A successful empty or restricted discovery response is authoritative and can produce a "no compatible models" setup error. Built-in fallbacks are used when discovery fails, not to bypass an account's model list. Inactive models are rejected.
+
 <a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
 
 ## Service or entity is missing
 
 The initial Groq setup flow creates only an account entry. Service-specific behavior appears after you add service entries from the integration page.
+
+Since v1.4.3, adding or editing services automatically reloads the parent account so entities appear in Assist. Update older installations before relying on a manual reload workaround.
 
 If the expected entity or service target is missing:
 
@@ -68,20 +81,37 @@ If the expected entity or service target is missing:
 | STT entity for voice pipelines | Speech-to-Text |
 | TTS entity for `tts.speak` | Text-to-Speech |
 | `groq.analyze_image` or `groq.extract_text_from_image` defaults | Image Recognition |
+| Usage diagnostic sensors | Text Generation or Image Recognition; sensors must be enabled manually |
+
+Usage sensors are disabled by default and remain unknown until a completed generation request supplies measurements. See [Usage and Diagnostics](Usage-and-Diagnostics) for their scope and reset behavior.
+
+## Assist cannot control the home
+
+Select a Home Assistant LLM API in the Text Generation service's Assist control setting and use a tool-capable model. The integration advertises control support when an API is selected. Update to v1.4.1 or newer if Assist incorrectly says that a configured agent cannot control the home.
+
+Clearing the selection disables those tools. Streaming with Home Assistant tools requires v2.0.0 or newer; incomplete or invalid streamed tool calls are rejected before execution.
 
 ## Action target is missing
 
 Groq response actions require explicit targets. If an automation that used to work starts failing after updating:
 
-- add `service_id` to service-level actions: `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, and `groq.transcribe_audio`
+- add `service_id` to service-level actions: `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, `groq.transcribe_audio`, and `groq.translate_audio`
 - add `config_entry_id` to account-level actions: `groq.clear_cache` and `groq.list_models`
 - use Developer Tools -> Actions to pick the configured Groq service or account when you are unsure of the exact target value
 
 ## Unsupported option
 
-Reasoning, prompt caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+Reasoning, local response caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
 
 For image, speech, and TTS services, the setup flow filters model choices by service type. If a manually entered model fails, verify it supports the selected Groq endpoint.
+
+Browser search requires a supported GPT-OSS model and cannot be combined with structured output. Transcription timestamps require `response_format: verbose_json`. Audio translation requires `whisper-large-v3` and supports English output only, without language or timestamp options. See [Text Generation](Text-Generation#browser-search-and-citations) and [Speech-to-Text](Speech-to-Text).
+
+## Image or audio access fails
+
+Camera inputs honor the invoking Home Assistant user's entity read permissions. Direct local paths and media-source image/audio inputs require administrator access; local paths must also be allowed in `allowlist_external_dirs`.
+
+Reduce input size when a size-limit error appears: local audio uploads are limited to 25 MiB; camera, local, and inline image action inputs to 20 MiB. Assist and AI Task image attachments allow four attachments, up to 10 MiB each and 20 MiB combined.
 
 ## Text-to-Speech audio processing fails
 
@@ -94,6 +124,8 @@ If processed TTS fails:
 3. Confirm `ffmpeg` is installed and available to Home Assistant.
 4. Check Home Assistant logs for process errors.
 
+Processed audio output is limited to 64 MiB. Very long announcements can exceed that limit even when Long TTS is enabled; shorten or split the announcement. Hung or cancelled processing is cleaned up automatically.
+
 ## Rate limits
 
 Groq account limits and model limits are enforced by Groq. The integration also includes local per-service free-tier protection, but that protection is not a complete account quota system.
@@ -101,15 +133,17 @@ Groq account limits and model limits are enforced by Groq. The integration also 
 If requests fail with rate-limit errors:
 
 - reduce automation frequency
-- use prompt caching where appropriate
+- use the local response cache where appropriate
 - split heavy automations across separate named services only when that matches your account/project design
 - check Groq account limits and the Groq status page
+
+Wait for the reported reset window before retrying. Recovery is checked on a subsequent request; an error does not schedule an automatic replay of the failed action. Named services using the same account do not create extra account quota.
 
 ## Diagnostics
 
 Download diagnostics from the Groq integration page when reporting issues.
 
-Diagnostics include setup options, enabled service types, selected models, and runtime configuration. API keys are redacted.
+Diagnostics include setup options, enabled service types, selected models, and runtime configuration. API keys, endpoint URLs, and prompt fields are redacted. Review the downloaded file before sharing it.
 
 <a href="images/download-diagnostics.png" target="_blank" rel="noopener"><img src="images/download-diagnostics.png" alt="Groq integration menu showing Download diagnostics" width="280"></a>
 

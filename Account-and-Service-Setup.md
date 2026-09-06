@@ -53,9 +53,13 @@ Each service has a friendly name. Home Assistant uses that name for generated en
 | Service type | Home Assistant surface | Main guide |
 | --- | --- | --- |
 | Text Generation | Conversation entity, AI Task entity, `groq.generate_text`, `groq.generate_structured` | [Text Generation](Text-Generation) |
-| Speech-to-Text | STT entity for voice pipelines, `groq.transcribe_audio` | [Speech-to-Text](Speech-to-Text) |
+| Speech-to-Text | STT entity for voice pipelines, `groq.transcribe_audio`, `groq.translate_audio` | [Speech-to-Text](Speech-to-Text) |
 | Text-to-Speech | TTS entity for `tts.speak`, output format, sample rate, speed, audio processing, Long TTS | [Text-to-Speech](Text-to-Speech) |
 | Image Recognition | `groq.analyze_image`, `groq.extract_text_from_image` | [Image Recognition](Image-Recognition) |
+
+Each configured service has a Home Assistant service device. Text Generation and Image Recognition devices also offer disabled-by-default [usage sensors](Usage-and-Diagnostics).
+
+Adding or changing service entries automatically reloads the parent Groq account, making new Conversation, STT, and TTS entities available in voice assistant pipelines. Saving account credentials or service options preserves unrelated settings; clearing the Assist control selection disables the previously selected Home Assistant tools.
 
 | Step | Screenshot |
 | --- | --- |
@@ -68,7 +72,7 @@ Groq response actions require explicit targets so automations keep using the int
 
 | Action type | Required target | Examples |
 | --- | --- | --- |
-| Service-level actions | `service_id` | `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, `groq.transcribe_audio` |
+| Service-level actions | `service_id` | `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, `groq.transcribe_audio`, `groq.translate_audio` |
 | Account-level actions | `config_entry_id` | `groq.clear_cache`, `groq.list_models` |
 
 Home Assistant's action selector stores the stable service target. YAML also accepts the friendly service name when it uniquely matches one configured Groq service of that type. If multiple services have the same name, rename them or use the action selector so the stored target is unambiguous.
@@ -79,6 +83,8 @@ During service setup, the integration asks Groq for active models available to t
 
 Built-in model lists are used as a fallback when discovery is unavailable. A successful Groq model refresh replaces stale built-in metadata, so newly visible models can appear and removed models stop passing runtime validation.
 
+A successful empty or restricted model list is authoritative. If it contains no compatible models for the selected service type, setup reports that none are available instead of substituting built-in choices. Inactive models are rejected. Check the selected Groq project's model permissions when a previously available model disappears.
+
 Use `groq.list_models` from Developer Tools -> Actions when you need to inspect model data for a configured account. Select the Groq account with `config_entry_id`; enable `refresh` when you want Home Assistant to ask Groq for a fresh model list.
 
 <a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
@@ -86,6 +92,8 @@ Use `groq.list_models` from Developer Tools -> Actions when you need to inspect 
 ## Reauthentication
 
 If Groq reports that credentials are invalid, Home Assistant starts a reauthentication flow. Enter a new API key to keep existing services attached to the same account entry.
+
+This also applies when credentials are rejected during normal requests. A known organization or project model-permission error creates a model-specific repair instead of asking you to replace a working API key. Matching successful requests or configuration changes clear the relevant recoverable repair.
 
 <a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
 

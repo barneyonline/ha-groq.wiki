@@ -10,6 +10,7 @@ Use this page to configure Groq Text-to-Speech entities backed by Orpheus models
 - [Vocal directions](#vocal-directions)
 - [Playback format and audio processing](#playback-format-and-audio-processing)
 - [Long TTS](#long-tts)
+- [Caching and request cleanup](#caching-and-request-cleanup)
 - [Free-tier protection](#free-tier-protection)
 - [Built-in fallback models](#built-in-fallback-models)
 - [Related pages](#related-pages)
@@ -118,11 +119,19 @@ Speed is optional. Use `1.0` for normal playback. Supported values are `0.5` thr
 
 If processed TTS fails, use a direct single-part output without audio normalization, disable Long TTS, then check the host `ffmpeg` installation.
 
+Processed output is limited to 64 MiB. Hung `ffmpeg` processes are stopped after a bounded timeout, and temporary files and processes are cleaned up on failure or cancellation.
+
 ## Long TTS
 
 Long TTS splits announcements that exceed the Groq Orpheus single-request limit into multiple chunks, sends them sequentially, and stitches the audio with `ffmpeg`.
 
 Enable Long TTS only when you need longer announcements. It uses more CPU and more Groq request quota than a normal `tts.speak` call. Without Long TTS, overly long TTS messages are blocked locally before they are sent to Groq.
+
+## Caching and request cleanup
+
+The integration can reuse cached speech audio and share identical concurrent synthesis requests. Speech caches have a shared 64 MiB budget per account as well as item limits, with separate service and credential scopes. They are distinct from the Text Generation local response cache.
+
+Cancelling one caller does not interrupt an identical synthesis still needed by another caller. When all callers cancel, or the account unloads, owned work and audio resources are cleaned up.
 
 ## Free-tier protection
 

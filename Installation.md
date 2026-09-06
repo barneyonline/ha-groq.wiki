@@ -1,6 +1,6 @@
 <img src="images/banners/installation.png" alt="Installation banner" width="100%">
 
-Use this page for first install, updates, initial account setup, and the screenshots needed to document the setup flow.
+Use this page for first install, updates, and initial account setup.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Use this page for first install, updates, initial account setup, and the screens
 
 ## Requirements and compatibility
 
-- Home Assistant `2026.6.0` or newer.
+- Home Assistant `2026.6.0` or newer. The v2.0.0 test environments verify both `2026.6.0` and `2026.9.0`.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
 - `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or processed playback conversion.
@@ -76,6 +76,10 @@ When installed through HACS, update the integration from HACS and restart Home A
 For manual installs, replace the `custom_components/groq` directory with the updated version and restart Home Assistant.
 
 After updating, review your service entries if release notes mention model, capability, action target, or option changes.
+
+The current documented release is [v2.0.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.0.0). Existing transcription calls keep their text response; timestamps, translation, browser search, and usage sensors are optional. Usage sensors are disabled by default. See [Release Notes](Release-Notes) for the changes since PR #33.
+
+Use v1.4.4 or newer on Home Assistant 2026.9 to avoid the old `voluptuous_openapi` setup failure. Service additions and edits reload automatically from v1.4.3 onward, so new entities become available to Assist without restarting Home Assistant.
 
 ## Removing the integration
 
