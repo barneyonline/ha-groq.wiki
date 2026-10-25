@@ -55,6 +55,8 @@ Select a Home Assistant LLM API in the service's Assist control setting and choo
 
 From v2.0.0, streaming works with Home Assistant tools enabled. Text arrives as Groq generates it; local tool calls wait until the full response has arrived and the complete arguments and exposed tool names have been validated. Cancelled, malformed, or incomplete streams do not execute pending calls. Tool loops remain limited to ten rounds.
 
+Assist and AI Tasks preserve Home Assistant tool-result data and error flags, so the model can distinguish a failed tool call from a successful result. Groq v2.1.0 uses Home Assistant's current chat and tool APIs and requires Home Assistant 2026.10 or newer.
+
 Assist and AI Tasks accept images only on compatible models. Image attachments are limited to four per request, 10 MiB each, and 20 MiB combined, and local/media-source inputs require administrator access.
 
 ## Service calls
@@ -86,6 +88,15 @@ response_variable: groq_text
 ### Structured outputs
 
 Use `groq.generate_structured` when you want the response to follow a JSON Schema.
+
+To configure service defaults, choose a compatible model, open the additional Text Generation options, and enable **Structured Outputs**. In v2.1.0, **Schema Name**, **Schema**, and **Strict** are shown as follows:
+
+| Home Assistant version | Schema fields for compatible models |
+| --- | --- |
+| 2026.10 | Always visible, including while Structured Outputs is disabled. |
+| 2026.11 and newer | Visible only while Structured Outputs is enabled. |
+
+Disabling Structured Outputs preserves the saved schema, name, and strictness for later reuse. Switching to a model without Structured Outputs support clears those settings. These display rules apply to service configuration; direct actions still accept explicit schema arguments as shown below.
 
 ```yaml
 action: groq.generate_structured

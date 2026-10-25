@@ -2,7 +2,7 @@
 
 Use this wiki to install the Groq integration, add named AI services, choose the right Home Assistant surface, and troubleshoot Groq API or model issues.
 
-This wiki covers [v2.0.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.0.0), released on 5 September 2026. See [Release Notes](Release-Notes) for changes since PR #33 and upgrade guidance.
+This wiki covers [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0), released on 24 October 2026, and repository development changes through [PR #66](https://github.com/barneyonline/ha-groq/pull/66). See [Release Notes](Release-Notes) for release history and upgrade guidance.
 
 > [!IMPORTANT]
 > This is an unofficial community project. It is not affiliated with, endorsed by, or supported by Groq.
@@ -33,7 +33,7 @@ This wiki covers [v2.0.0](https://github.com/barneyonline/ha-groq/releases/tag/v
 
 ## Requirements
 
-- Home Assistant `2026.6.0` or newer.
+- Home Assistant `2026.10.0` or newer. Upgrade Home Assistant before installing Groq v2.1.0.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
 - Optional: `ffmpeg` on the Home Assistant host if you enable TTS audio normalization, Long TTS, or processed playback conversion.

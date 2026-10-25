@@ -5,6 +5,7 @@ Use this page to diagnose authentication failures, missing services or models, c
 ## Contents
 
 - [Authentication issues](#authentication-issues)
+- [Home Assistant version and upgrade failures](#home-assistant-version-and-upgrade-failures)
 - [Home Assistant 2026.9 setup failure](#home-assistant-20269-setup-failure)
 - [Cannot connect](#cannot-connect)
 - [Model is missing](#model-is-missing)
@@ -34,9 +35,15 @@ Runtime credential failures also start reauthentication. Known organization or p
 
 <a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
 
+## Home Assistant version and upgrade failures
+
+Groq v2.1.0 requires Home Assistant `2026.10.0` or newer. If an update cannot load on an older Home Assistant installation, upgrade Home Assistant before installing this Groq release. Groq v2.0.1–v2.0.3 required `2026.9.0`; v2.0.0 required `2026.6.0`. See [Installation](Installation#updating).
+
+If Home Assistant reports that an entry was created by a newer integration version, install a Groq version that supports that configuration. Groq also has a translated defensive migration error for unsupported configuration versions, but Home Assistant normally rejects a newer entry version before calling the integration's migration handler. The normal setup error may therefore come from Home Assistant itself.
+
 ## Home Assistant 2026.9 setup failure
 
-If logs show `ModuleNotFoundError: No module named 'voluptuous_openapi'`, update Groq to v1.4.4 or newer and restart Home Assistant. That release restored Home Assistant 2026.9 support while retaining compatibility with older supported releases. The integration selects the serializer appropriate to Home Assistant's schema type; manually installing the legacy package is not the fix.
+For older installations, `ModuleNotFoundError: No module named 'voluptuous_openapi'` was fixed in Groq v1.4.4. If you remain on Home Assistant 2026.9, use a compatible Groq release through v2.0.3. To install v2.1.0, first upgrade Home Assistant to 2026.10 or newer. The current integration uses Probatio directly for schemas and tool descriptions; manually installing the legacy package is unnecessary.
 
 ## Cannot connect
 
@@ -102,6 +109,8 @@ Groq response actions require explicit targets. If an automation that used to wo
 ## Unsupported option
 
 Reasoning, local response caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
+
+In Groq v2.1.0 on Home Assistant 2026.11 and newer, enable **Structured Outputs** to show **Schema Name**, **Schema**, and **Strict**. On 2026.10 those fields remain visible for compatible models. Turning the toggle off preserves saved schema settings; changing to an incompatible model clears them. See [Text Generation](Text-Generation#structured-outputs).
 
 For image, speech, and TTS services, the setup flow filters model choices by service type. If a manually entered model fails, verify it supports the selected Groq endpoint.
 

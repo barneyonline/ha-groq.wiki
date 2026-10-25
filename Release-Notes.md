@@ -1,8 +1,46 @@
 <img src="images/banners/release-notes.png" alt="Release Notes banner" width="100%">
 
-This page summarizes the 18 merged PRs after [#33](https://github.com/barneyonline/ha-groq/pull/33), through [#52](https://github.com/barneyonline/ha-groq/pull/52). It reflects the published v2.0.0 release on 5 September 2026.
+This page covers published releases through [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0), plus repository development changes through [PR #66](https://github.com/barneyonline/ha-groq/pull/66).
+
+The 25 October 2026 wiki review checked all 12 merged PRs since the previous wiki update on 6 September: [v2.0.0 through `e7078c3`](https://github.com/barneyonline/ha-groq/compare/v2.0.0...e7078c3a4b8a895d7755fe4188ee1f9e6c1731bc). Earlier release summaries are retained below.
 
 For the complete project history, see the [changelog](https://github.com/barneyonline/ha-groq/blob/main/CHANGELOG.md) and [releases](https://github.com/barneyonline/ha-groq/releases).
+
+## Repository changes after v2.1.0
+
+Updated Black from `26.3.1` to `26.10.1` in both Docker test environments and the pre-commit hook. This is a development dependency change on main after the published v2.1.0 release; the integration version remains `2.1.0`. See [Development](Development).
+
+Source PR: [#66 — Black dependency update](https://github.com/barneyonline/ha-groq/pull/66).
+
+## v2.1.0 — 24 October 2026
+
+- **Breaking change:** Home Assistant `2026.10.0` or newer is required. Upgrade Home Assistant before installing this release. See [Installation](Installation#updating).
+- **Structured Outputs:** on Home Assistant 2026.11 and newer, **Schema Name**, **Schema**, and **Strict** appear only while Structured Outputs is enabled for a compatible model. On 2026.10, these fields remain visible for compatible models. Disabling the toggle preserves saved values; changing to an incompatible model clears them. See [Text Generation](Text-Generation#structured-outputs).
+- **Home Assistant APIs:** Assist, tool results, config forms, actions, and AI Task structures use current Home Assistant and Probatio APIs. Obsolete compatibility paths were removed.
+- **Performance:** cache packaged action descriptions, reuse service choices across matching actions, and avoid buffering streamed Assist text twice.
+- **Development:** both Docker environments now verify Home Assistant `2026.10.0` with pytest helper `0.13.371`. Conditional-field tests cover marker contracts and persistence; Home Assistant 2026.11 frontend rendering is outside the pinned harness. See [Development](Development#home-assistant-api-contracts).
+
+Source PRs: [#64 — conditional Structured Outputs fields](https://github.com/barneyonline/ha-groq/pull/64), [#62 — Home Assistant 2026.10 and Probatio](https://github.com/barneyonline/ha-groq/pull/62), [#65 — release preparation](https://github.com/barneyonline/ha-groq/pull/65).
+
+## v2.0.3 — 5 October 2026
+
+Added **Romanian** (`ro-RO`) to Speech-to-Text service configuration and `groq.transcribe_audio`, allowing Groq STT in Romanian Assist pipelines. Romanian Home Assistant locales default to `ro-RO`, and requests send the base language hint `ro` to Groq. Both built-in Whisper models support this configuration. See [Speech-to-Text](Speech-to-Text#language-hints).
+
+Source PRs: [#60 — Romanian STT support](https://github.com/barneyonline/ha-groq/pull/60), [#61 — release preparation](https://github.com/barneyonline/ha-groq/pull/61). See the [published release](https://github.com/barneyonline/ha-groq/releases/tag/v2.0.3) for its publication date; the changelog entry is dated 4 October.
+
+## v2.0.2 — 1 October 2026
+
+Updated the streaming test double to match Home Assistant's tool-result contract, restoring compatibility checks against Home Assistant 2026.10. Removed duplicate GitHub Actions push checks for release branches while retaining pull-request and main-branch checks. These changes affect testing and CI.
+
+Source PRs: [#56 — release CI triggers](https://github.com/barneyonline/ha-groq/pull/56), [#57 — streaming test contract](https://github.com/barneyonline/ha-groq/pull/57), [#58 — release preparation](https://github.com/barneyonline/ha-groq/pull/58).
+
+## v2.0.1 — 27 September 2026
+
+- **Breaking change:** raised the minimum Home Assistant version to `2026.9.0`.
+- **Assist and AI Tasks:** support Home Assistant 2026.10 tool results, preserving tool failure status without reading deprecated chat-log properties, while retaining 2026.9 support in this release.
+- **Configuration versions:** added a translated defensive migration error for unsupported entry versions. Home Assistant normally rejects newer versions before calling the migration handler, so ordinary setup continues to show Home Assistant's own error. See [Troubleshooting](Troubleshooting#home-assistant-version-and-upgrade-failures).
+
+Source PRs: [#53 — minimum version and migration message](https://github.com/barneyonline/ha-groq/pull/53), [#54 — Home Assistant tool results](https://github.com/barneyonline/ha-groq/pull/54), [#55 — release preparation](https://github.com/barneyonline/ha-groq/pull/55).
 
 ## v2.0.0 — 5 September 2026
 

@@ -22,7 +22,7 @@ Use this page for first install, updates, and initial account setup.
 
 ## Requirements and compatibility
 
-- Home Assistant `2026.6.0` or newer. The v2.0.0 test environments verify both `2026.6.0` and `2026.9.0`.
+- Home Assistant `2026.10.0` or newer for Groq v2.1.0. Both the primary and minimum-version test environments currently verify `2026.10.0`.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
 - `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or processed playback conversion.
@@ -77,9 +77,17 @@ For manual installs, replace the `custom_components/groq` directory with the upd
 
 After updating, review your service entries if release notes mention model, capability, action target, or option changes.
 
-The current documented release is [v2.0.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.0.0). Existing transcription calls keep their text response; timestamps, translation, browser search, and usage sensors are optional. Usage sensors are disabled by default. See [Release Notes](Release-Notes) for the changes since PR #33.
+The current documented release is [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0). Upgrade Home Assistant to `2026.10.0` or newer before installing it. The supported minimum changed across these releases:
 
-Use v1.4.4 or newer on Home Assistant 2026.9 to avoid the old `voluptuous_openapi` setup failure. Service additions and edits reload automatically from v1.4.3 onward, so new entities become available to Assist without restarting Home Assistant.
+| Groq release | Minimum Home Assistant version |
+| --- | --- |
+| v2.1.0 | `2026.10.0` |
+| v2.0.1–v2.0.3 | `2026.9.0` |
+| v2.0.0 | `2026.6.0` |
+
+The intervening releases add Romanian Speech-to-Text support, preserve Home Assistant tool-result error flags in Assist and AI Tasks, and improve Structured Outputs configuration. On Home Assistant 2026.11 and newer, schema fields follow the Structured Outputs toggle; on 2026.10 they remain visible for compatible models. See [Release Notes](Release-Notes) for the full changes.
+
+Existing transcription calls keep their text response. Timestamps, translation, browser search, and usage sensors remain optional; usage sensors are disabled by default. Service additions and edits reload automatically, so new entities become available to Assist without restarting Home Assistant.
 
 ## Removing the integration
 

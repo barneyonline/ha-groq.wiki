@@ -116,11 +116,16 @@ Built-in language options include:
 - French: `fr-FR`
 - Italian: `it-IT`
 - Portuguese: `pt-PT`
+- Romanian: `ro-RO`
 - Dutch: `nl-NL`
 - Indonesian: `id-ID`
 - Japanese: `ja-JP`
 - Korean: `ko-KR`
 - Chinese: `zh-CN`
+
+Romanian is available from v2.0.3 in both service configuration and the `groq.transcribe_audio` language selector. For a Romanian Assist pipeline, select **Romanian** (`ro-RO`) in the Groq Speech-to-Text service and choose that entity in the pipeline. Home Assistant Romanian locales default to `ro-RO`; the integration sends the ISO language hint `ro` to Groq. This works with both built-in Whisper models.
+
+For a direct transcription action, set `language: ro-RO` in the [transcription example](#transcribe-audio-action).
 
 ## Built-in fallback models
 
