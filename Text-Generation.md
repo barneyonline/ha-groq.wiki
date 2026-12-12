@@ -51,13 +51,11 @@ Text Generation devices also offer seven disabled-by-default [usage sensors](Usa
 
 ## Assist control and streaming
 
-Select a Home Assistant LLM API in the service's Assist control setting and choose a model that supports tool calls. Groq then advertises home-control support to Assist and can use the tools exposed by that API. Clear the selection to disable Home Assistant tool access. New or changed service entries automatically reload the Groq account so their entities become available to voice pipelines.
+Choose a model that supports tools. Under **Assist control**, select **Device control** for shared pipelines and voice satellites. Expose only the entities Assist should control. Adding **Home Assistant (admin only)** makes the entire agent require an administrator, even with Device control selected. Clear both options to disable tools.
 
-From v2.0.0, streaming works with Home Assistant tools enabled. Text arrives as Groq generates it; local tool calls wait until the full response has arrived and the complete arguments and exposed tool names have been validated. Cancelled, malformed, or incomplete streams do not execute pending calls. Tool loops remain limited to ten rounds.
+For photos and Home Assistant tools in the same conversation, choose Qwen 3.8 27B when available. [Image limits](Image-Recognition#image-inputs) include retained history. Local and media-source attachments require administrator access.
 
-Assist and AI Tasks preserve Home Assistant tool-result data and error flags, so the model can distinguish a failed tool call from a successful result. Groq v2.1.0 uses Home Assistant's current chat and tool APIs and requires Home Assistant 2026.10 or newer.
-
-Assist and AI Tasks accept images only on compatible models. Image attachments are limited to four per request, 10 MiB each, and 20 MiB combined, and local/media-source inputs require administrator access.
+Text can stream immediately. Assist and AI Tasks validate the full batch before running tools. Each round accepts up to 64 calls and 2,097,152 JSON argument characters. Up to eight calls run at once across the account.
 
 ## Service calls
 
@@ -68,7 +66,7 @@ action: groq.generate_text
 data:
   service_id: Home Summary
   prompt: Summarize the current home status for a dashboard notification.
-  model: llama-3.1-8b-instant
+  model: openai/gpt-oss-20b
   temperature: 0.2
 response_variable: groq_text
 ```
@@ -89,12 +87,7 @@ response_variable: groq_text
 
 Use `groq.generate_structured` when you want the response to follow a JSON Schema.
 
-To configure service defaults, choose a compatible model, open the additional Text Generation options, and enable **Structured Outputs**. In v2.1.0, **Schema Name**, **Schema**, and **Strict** are shown as follows:
-
-| Home Assistant version | Schema fields for compatible models |
-| --- | --- |
-| 2026.10 | Always visible, including while Structured Outputs is disabled. |
-| 2026.11 and newer | Visible only while Structured Outputs is enabled. |
+On a compatible model, enable **Structured Outputs** to show **Schema Name**, **Schema** and **Strict**. For strict schemas, list every property in `required` and set `additionalProperties: false` on every object.
 
 Disabling Structured Outputs preserves the saved schema, name, and strictness for later reuse. Switching to a model without Structured Outputs support clears those settings. These display rules apply to service configuration; direct actions still accept explicit schema arguments as shown below.
 
@@ -145,7 +138,6 @@ The Text Generation setup flow and services support:
 - reasoning effort, reasoning format, and include-reasoning for supported models
 - local response caching for supported models
 - browser search for supported GPT-OSS models
-- Compound built-in tools for `groq/compound` and `groq/compound-mini`
 - structured outputs for supported models
 - additional request body options
 
@@ -166,21 +158,7 @@ response_variable: groq_text
 
 Reasoning, local response caching, structured-output controls, and Home Assistant tool calls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability. Invalid request-body values are reported in the configuration form.
 
-### Compound built-in tools
-
-Compound built-in tools are opt-in for `groq/compound` and `groq/compound-mini`. Leave the option empty to send an explicit empty allow-list and block Groq server-side web search, website visits, browser automation, code execution, and Wolfram Alpha.
-
-Supported built-in tool IDs are:
-
-- `web_search`
-- `visit_website`
-- `browser_automation`
-- `code_interpreter`
-- `wolfram_alpha`
-
-`browser_automation` requires `web_search`. Enabling `visit_website`, `browser_automation`, or `wolfram_alpha` requests Groq's latest Compound system version.
-
-Compound search domain filters can be supplied through `search_settings` in `request_body_options`.
+Groq retired Compound and Compound Mini. Review any saved request options, choose GPT-OSS 20B or 120B and enable [browser search](#browser-search-and-citations) separately if needed.
 
 ## Local response caching
 
@@ -202,7 +180,7 @@ Select the account in Developer Tools -> Actions to obtain its stable `config_en
 
 ## Browser search and citations
 
-From v2.0.0, **Browser search** is available in the additional options for `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, and `openai/gpt-oss-safeguard-20b`. It is off by default and allows Groq to search and browse public websites. Server-side tools may incur Groq charges and increase response time.
+**Browser search** requires `openai/gpt-oss-20b` or `openai/gpt-oss-120b`. It is off by default. Searches may incur Groq charges and increase response time.
 
 `groq.generate_text` accepts `browser_search: true` or `false` to override the service default for one call:
 
@@ -222,17 +200,7 @@ Text action responses include a `citations` list of `{url, title}` objects when 
 
 ## Built-in fallback models
 
-The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs including:
-
-- `llama-3.1-8b-instant`
-- `llama-3.3-70b-versatile`
-- `meta-llama/llama-4-scout-17b-16e-instruct`
-- `openai/gpt-oss-20b`
-- `openai/gpt-oss-120b`
-- `openai/gpt-oss-safeguard-20b`
-- `qwen/qwen3-32b`
-- `groq/compound`
-- `groq/compound-mini`
+Setup prefers live model discovery. Fallback choices include `openai/gpt-oss-20b`, `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`.
 
 Structured output is available only for compatible models. Reasoning and local response caching options are also only offered for models known to support them.
 

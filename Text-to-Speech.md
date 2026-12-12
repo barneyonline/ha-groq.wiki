@@ -24,7 +24,7 @@ Text-to-Speech services create Home Assistant TTS entities.
 3. Enter a friendly service name.
 4. Select a Groq speech model.
 5. Select a voice for that model.
-6. Optionally choose a default vocal direction.
+6. For English, optionally choose a default vocal direction.
 7. Choose a playback format.
 8. Optionally set a sample rate and playback speed.
 9. Optionally enable audio normalization or Long TTS if `ffmpeg` is available.
@@ -76,7 +76,7 @@ Arabic Saudi Orpheus voices:
 - `noura`
 - `aisha`
 
-Changing the model clears voices that are not available for the new model.
+Assist offers the language and voices of the selected Orpheus model. Saudi Arabic ignores vocal directions. Changing the model clears voices that are not available for the new model.
 
 ## Vocal directions
 
@@ -95,7 +95,7 @@ You can also type a custom vocal direction in supported flows. Vocal directions 
 
 ## Playback format and audio processing
 
-Groq Orpheus can generate these output formats:
+Choose a playback format. Groq guarantees WAV only.
 
 - `wav`: default and widest compatibility inside Home Assistant.
 - `mp3`: safest choice for most speakers, including HomePod and Apple TV targets.
@@ -103,9 +103,9 @@ Groq Orpheus can generate these output formats:
 - `ogg`: compressed Ogg playback for supported speakers.
 - `mulaw`: telephony-style mu-law output.
 
-For a single-part announcement without audio normalization, the integration asks Groq for the selected format directly. Audio normalization and Long TTS use `ffmpeg`; when either is enabled, the integration asks Groq for WAV audio, then uses `ffmpeg` to normalize, stitch, or convert the final playback output.
+For single-part speech, Groq receives the requested format. If the returned format or WAV sample rate differs, local `ffmpeg` converts the audio without another request. Normalization and Long TTS always use WAV input and local `ffmpeg`.
 
-Sample rate is optional. Leave it unset to use Groq's model default or the integration playback profile. Supported sample rates are:
+Sample rate is optional. Leave it unset to use Groq's model default or the integration playback profile. OGG supports 8000, 16000, 24000 and 48000 Hz. Other formats offer the following rates in Hz.
 
 - `8000`
 - `16000`
@@ -117,7 +117,7 @@ Sample rate is optional. Leave it unset to use Groq's model default or the integ
 
 Speed is optional. Use `1.0` for normal playback. Supported values are `0.5` through `5`.
 
-If processed TTS fails, use a direct single-part output without audio normalization, disable Long TTS, then check the host `ffmpeg` installation.
+If playback fails, try a short WAV announcement with the default sample rate, normalization off and Long TTS disabled. Check that Home Assistant can run `ffmpeg`.
 
 Processed output is limited to 64 MiB. Hung `ffmpeg` processes are stopped after a bounded timeout, and temporary files and processes are cleaned up on failure or cancellation.
 
@@ -134,6 +134,8 @@ The integration can reuse cached speech audio and share identical concurrent syn
 Cancelling one caller does not interrupt an identical synthesis still needed by another caller. When all callers cancel, or the account unloads, owned work and audio resources are cleaned up.
 
 ## Free-tier protection
+
+Each HTTP attempt counts toward local usage, including retries. Identical requests sharing one attempt count once. Cached speech adds no usage.
 
 The integration includes a local free-tier protection option for built-in Orpheus request, token, and character limits. This is a conservative local guard and does not replace Groq account-side rate limits.
 

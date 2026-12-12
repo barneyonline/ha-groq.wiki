@@ -23,7 +23,8 @@ Speech-to-Text services create Home Assistant STT entities for voice pipelines.
 3. Enter a friendly service name.
 4. Select a Groq Whisper model.
 5. Select a language hint.
-6. Enable free-tier protection if you want this service paused locally after Groq reports a limit reset time.
+6. Optionally enter names and specialist terms under **Vocabulary and context**. Avoid commands because Whisper may repeat them during silence and Assist could act on them.
+7. Enable free-tier protection if you want this service paused locally after Groq reports a limit reset time.
 
 | View | Screenshot |
 | --- | --- |
@@ -48,11 +49,11 @@ data:
   service_id: Voice Pipeline STT
   audio_file: media-source://media_source/local/recording.wav
   language: en-US
-  prompt: Home automation command.
+  prompt: Home Assistant, Zigbee and Philips Hue.
 response_variable: groq_transcript
 ```
 
-You can also use `audio_path` for an allowlisted local path.
+Assist and transcription use the saved vocabulary hint. Set `prompt` to override it for one call or `prompt: ""` to clear it for that call. Translation ignores the saved hint and accepts a separate English prompt.
 
 <a href="images/transcribe-audio-action.png" target="_blank" rel="noopener"><img src="images/transcribe-audio-action.png" alt="Transcribe Audio action" width="640"></a>
 
@@ -100,32 +101,26 @@ The translated English text is in `{{ groq_translation.text }}`. Translation doe
 
 Provide one audio source: `audio_file` for a media-source selection, or `audio_path` for a local file on the Home Assistant host. Both transcription and translation require administrator access for these inputs. Local paths must also be allowed by Home Assistant's `allowlist_external_dirs`.
 
-Local audio uploads are limited to 25 MiB. Use a shorter recording if the integration reports that the selected audio is too large.
+Direct transcription and translation uploads are limited to 25 MB including any WAV header.
+
+### Long recordings
+
+For transcription only, use local `ffmpeg` and `long_recording: true` for files up to **64 MiB and 30 minutes**. Use the default JSON format without timestamps. Overlapping chunks can increase usage and repeat or omit words at the joins.
+
+```yaml
+action: groq.transcribe_audio
+data:
+  service_id: Voice Pipeline STT
+  audio_path: /media/recording.m4a
+  long_recording: true
+response_variable: groq_transcript
+```
 
 ## Language hints
 
-The service can send a language hint to Groq for transcription. The default follows the Home Assistant language when available.
+Assist, service setup and `groq.transcribe_audio` offer 44 languages and 66 locale choices, including Hungarian, Polish and Catalan. New services match regional settings where possible. Existing services keep their language.
 
-Regional hints are sent to Groq as the base language code, for example `id-ID` becomes `id`.
-
-Built-in language options include:
-
-- English: `en-US`, `en-GB`, `en`
-- German: `de-DE`
-- Spanish: `es-ES`
-- French: `fr-FR`
-- Italian: `it-IT`
-- Portuguese: `pt-PT`
-- Romanian: `ro-RO`
-- Dutch: `nl-NL`
-- Indonesian: `id-ID`
-- Japanese: `ja-JP`
-- Korean: `ko-KR`
-- Chinese: `zh-CN`
-
-Romanian is available from v2.0.3 in both service configuration and the `groq.transcribe_audio` language selector. For a Romanian Assist pipeline, select **Romanian** (`ro-RO`) in the Groq Speech-to-Text service and choose that entity in the pipeline. Home Assistant Romanian locales default to `ro-RO`; the integration sends the ISO language hint `ro` to Groq. This works with both built-in Whisper models.
-
-For a direct transcription action, set `language: ro-RO` in the [transcription example](#transcribe-audio-action).
+Choose the locale used by your Assist pipeline. Groq receives a language hint such as `en` for Australian English (`en-AU`) or `pt` for Brazilian Portuguese (`pt-BR`).
 
 ## Built-in fallback models
 

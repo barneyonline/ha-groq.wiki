@@ -80,16 +80,14 @@ scripts/test python -m pytest tests/components/groq -q
 
 The wrapper reuses a per-worktree container and rebuilds only when resolved Docker inputs change. Use `scripts/test --prepare` to prepare it without running tests and `scripts/test --stop` to remove it.
 
-The primary and minimum-version environments currently both use Home Assistant `2026.10.0` with `pytest-homeassistant-custom-component==0.13.371`. The minimum environment remains a separate container with its own requirements file:
+Both profiles pin Home Assistant and `pytest-homeassistant` to `2026.12.0`. Run the minimum profile separately.
 
 ```bash
 scripts/test --minimum python -m pytest tests/components/groq -q
 scripts/test --minimum --stop
 ```
 
-Both environments verify the installed Core and test-helper versions. An `HA_IMAGE` override must match its helper dependencies; incompatible environments fail before tests run.
-
-The disposable Docker test image removes the unrelated bundled `surepy` package because its Rich dependency conflicts with the Home Assistant test helper. Dependency validation remains enabled. This adjustment applies only to the test image.
+The harness builds from a digest-pinned Python image and checks the installed Core and test helper versions. Use `HA_VERSION` for Core and `PYTHON_IMAGE` for the interpreter. The harness rejects the old `HA_IMAGE` override.
 
 ## CI parity checks
 
@@ -106,13 +104,11 @@ git diff --check
 
 Keep the 100% integration and changed-module coverage gates. CI reuses full-suite coverage data for changed-file enforcement. Strict typing checks the installed Home Assistant source, with positive and negative contract probes and separate caches for different environments.
 
-The Docker environments and pre-commit hook use Black `26.10.1` on the current main branch, updated after v2.1.0 in [PR #66](https://github.com/barneyonline/ha-groq/pull/66). CI coverage and test-result uploads use OIDC, including Dependabot runs, while retaining fork restrictions and failure gates. Release branches rely on pull-request checks and main-branch checks after merge; separate release-branch push triggers were removed to avoid duplicate runs.
+Docker and pre-commit use Black `26.10.1`. CI checks warnings and publishes coverage and test results using OIDC. Release checks package the candidate in isolation and verify release assets.
 
 ## Home Assistant API contracts
 
-Groq v2.1.0 requires Home Assistant 2026.10. Config forms, action validation, AI Task structures, and tool descriptions use Probatio directly. Assist uses Home Assistant's prepared ChatLog prompt and current tool-result data, preserving error flags in both Assist and AI Tasks. Older serializer and chat API compatibility paths have been removed.
-
-Structured Outputs schema fields use Home Assistant's conditional visibility markers when available, with ordinary Probatio optional fields on 2026.10. Tests cover the visibility-marker contract with a test double, saved settings when hidden fields are omitted, validation retries, model changes, and real 2026.10 flows. The pinned harness does not verify Home Assistant 2026.11 frontend rendering.
+Groq v2.5.0 requires Home Assistant 2026.12.0. Forms, action validation, AI Task structures and tool descriptions use Probatio. Structured output and reasoning fields use native conditional visibility. Tests cover saved settings when fields are hidden and validation when a model changes.
 
 Packaged action descriptions are parsed once per Home Assistant instance. Refreshes rebuild configured service choices once per service type and copy the cached descriptions before applying them. Streaming uses the completed assistant content returned by Home Assistant without buffering every text delta a second time.
 

@@ -6,7 +6,6 @@ Use this page to diagnose authentication failures, missing services or models, c
 
 - [Authentication issues](#authentication-issues)
 - [Home Assistant version and upgrade failures](#home-assistant-version-and-upgrade-failures)
-- [Home Assistant 2026.9 setup failure](#home-assistant-20269-setup-failure)
 - [Cannot connect](#cannot-connect)
 - [Model is missing](#model-is-missing)
 - [Service or entity is missing](#service-or-entity-is-missing)
@@ -37,13 +36,7 @@ Runtime credential failures also start reauthentication. Known organization or p
 
 ## Home Assistant version and upgrade failures
 
-Groq v2.1.0 requires Home Assistant `2026.10.0` or newer. If an update cannot load on an older Home Assistant installation, upgrade Home Assistant before installing this Groq release. Groq v2.0.1–v2.0.3 required `2026.9.0`; v2.0.0 required `2026.6.0`. See [Installation](Installation#updating).
-
-If Home Assistant reports that an entry was created by a newer integration version, install a Groq version that supports that configuration. Groq also has a translated defensive migration error for unsupported configuration versions, but Home Assistant normally rejects a newer entry version before calling the integration's migration handler. The normal setup error may therefore come from Home Assistant itself.
-
-## Home Assistant 2026.9 setup failure
-
-For older installations, `ModuleNotFoundError: No module named 'voluptuous_openapi'` was fixed in Groq v1.4.4. If you remain on Home Assistant 2026.9, use a compatible Groq release through v2.0.3. To install v2.1.0, first upgrade Home Assistant to 2026.10 or newer. The current integration uses Probatio directly for schemas and tool descriptions; manually installing the legacy package is unnecessary.
+Upgrade Home Assistant to `2026.12.0` or newer before installing Groq v2.5.0. For earlier versions, check the [compatibility table](Installation#updating). If an entry was created by a newer integration, reinstall a Groq version that supports it.
 
 ## Cannot connect
 
@@ -58,7 +51,7 @@ Check:
 
 The setup flow discovers active models for the selected API key and filters them by service type.
 
-If a model is missing:
+Open **Settings → System → Repairs**. Review model terms or project permissions in Groq Console. For a retired model, open the linked service and select a replacement. If no repair appears, try these checks.
 
 - confirm the model is available to your Groq account
 - confirm the model supports the service type you are adding
@@ -94,9 +87,7 @@ Usage sensors are disabled by default and remain unknown until a completed gener
 
 ## Assist cannot control the home
 
-Select a Home Assistant LLM API in the Text Generation service's Assist control setting and use a tool-capable model. The integration advertises control support when an API is selected. Update to v1.4.1 or newer if Assist incorrectly says that a configured agent cannot control the home.
-
-Clearing the selection disables those tools. Streaming with Home Assistant tools requires v2.0.0 or newer; incomplete or invalid streamed tool calls are rejected before execution.
+For a shared pipeline or voice satellite, select **Device control** alone and check which entities are exposed. **Home Assistant (admin only)** restricts the entire agent to administrators. Choose a model with tool support.
 
 ## Action target is missing
 
@@ -110,7 +101,7 @@ Groq response actions require explicit targets. If an automation that used to wo
 
 Reasoning, local response caching, and structured-output controls are gated by model capability. If an option is unavailable or rejected, choose a model that supports that capability.
 
-In Groq v2.1.0 on Home Assistant 2026.11 and newer, enable **Structured Outputs** to show **Schema Name**, **Schema**, and **Strict**. On 2026.10 those fields remain visible for compatible models. Turning the toggle off preserves saved schema settings; changing to an incompatible model clears them. See [Text Generation](Text-Generation#structured-outputs).
+Enable **Structured Outputs** on a compatible model to show the schema fields. Turning it off preserves your settings. See [Text Generation](Text-Generation#structured-outputs).
 
 For image, speech, and TTS services, the setup flow filters model choices by service type. If a manually entered model fails, verify it supports the selected Groq endpoint.
 
@@ -120,16 +111,17 @@ Browser search requires a supported GPT-OSS model and cannot be combined with st
 
 Camera inputs honor the invoking Home Assistant user's entity read permissions. Direct local paths and media-source image/audio inputs require administrator access; local paths must also be allowed in `allowlist_external_dirs`.
 
-Reduce input size when a size-limit error appears: local audio uploads are limited to 25 MiB; camera, local, and inline image action inputs to 20 MiB. Assist and AI Task image attachments allow four attachments, up to 10 MiB each and 20 MiB combined.
+- **Images**. Reduce resolution or start a fresh conversation. The 20 MB [image request limit](Image-Recognition#image-inputs) includes encoding, text and history.
+- **Audio**. Keep direct uploads within 25 MB including the WAV header. For longer transcriptions, check [long recording requirements](Speech-to-Text#long-recordings).
 
 ## Text-to-Speech audio processing fails
 
-Direct single-part TTS output can use Groq-generated WAV, MP3, FLAC, OGG, or MULAW audio without `ffmpeg`. Audio normalization, Long TTS stitching, and processed playback conversion require `ffmpeg` on the Home Assistant host.
+Home Assistant needs local `ffmpeg` for normalization, Long TTS and conversion when the returned format or WAV sample rate differs from your selection.
 
 If processed TTS fails:
 
 1. Disable audio normalization and Long TTS.
-2. Try a short `tts.speak` message with a direct Groq output format.
+2. Try a short `tts.speak` message in WAV with the default sample rate.
 3. Confirm `ffmpeg` is installed and available to Home Assistant.
 4. Check Home Assistant logs for process errors.
 

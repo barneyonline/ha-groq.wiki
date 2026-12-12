@@ -14,7 +14,7 @@ Use this page for first install, updates, and initial account setup.
 
 ## Quick start
 
-1. Install Groq through HACS, or copy `custom_components/groq` manually.
+1. Install Groq through the Home Assistant Marketplace or HACS, or copy `custom_components/groq` manually.
 2. Restart Home Assistant.
 3. Add the **Groq** integration from Settings -> Devices and services -> Add integration.
 4. Enter a friendly account name and a Groq API key from the [Groq Console](https://console.groq.com/).
@@ -22,14 +22,18 @@ Use this page for first install, updates, and initial account setup.
 
 ## Requirements and compatibility
 
-- Home Assistant `2026.10.0` or newer for Groq v2.1.0. Both the primary and minimum-version test environments currently verify `2026.10.0`.
+- Home Assistant `2026.12.0` or newer for Groq v2.5.0.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
-- `ffmpeg` on the Home Assistant host only if you enable Text-to-Speech audio normalization, Long TTS, or processed playback conversion.
+- Local `ffmpeg` is required for long recordings, Long TTS, audio normalization and playback conversion.
 
 ## Installation
 
-### Recommended: HACS
+### Home Assistant Marketplace
+
+[Open Groq in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=barneyonline&repository=ha-groq&category=integration), install it and restart Home Assistant if prompted.
+
+### HACS
 
 | Step | Screenshot |
 | --- | --- |
@@ -71,23 +75,17 @@ Use [Account and Service Setup](Account-and-Service-Setup) for service names, mu
 
 ## Updating
 
-When installed through HACS, update the integration from HACS and restart Home Assistant.
-
-For manual installs, replace the `custom_components/groq` directory with the updated version and restart Home Assistant.
-
-After updating, review your service entries if release notes mention model, capability, action target, or option changes.
-
-The current documented release is [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0). Upgrade Home Assistant to `2026.10.0` or newer before installing it. The supported minimum changed across these releases:
+Upgrade Home Assistant before installing Groq [v2.5.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.5.0). Use the same installation method to update Groq. For manual updates, replace `custom_components/groq` and restart Home Assistant.
 
 | Groq release | Minimum Home Assistant version |
 | --- | --- |
-| v2.1.0 | `2026.10.0` |
+| v2.5.0 | `2026.12.0` |
+| v2.3.0–v2.4.2 | `2026.11.0` |
+| v2.1.0–v2.2.3 | `2026.10.0` |
 | v2.0.1–v2.0.3 | `2026.9.0` |
 | v2.0.0 | `2026.6.0` |
 
-The intervening releases add Romanian Speech-to-Text support, preserve Home Assistant tool-result error flags in Assist and AI Tasks, and improve Structured Outputs configuration. On Home Assistant 2026.11 and newer, schema fields follow the Structured Outputs toggle; on 2026.10 they remain visible for compatible models. See [Release Notes](Release-Notes) for the full changes.
-
-Existing transcription calls keep their text response. Timestamps, translation, browser search, and usage sensors remain optional; usage sensors are disabled by default. Service additions and edits reload automatically, so new entities become available to Assist without restarting Home Assistant.
+Existing services keep their model selections. Check **Settings → System → Repairs** for unavailable models and review the [release notes](Release-Notes) before changing automations.
 
 ## Removing the integration
 

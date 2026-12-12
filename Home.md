@@ -2,7 +2,7 @@
 
 Use this wiki to install the Groq integration, add named AI services, choose the right Home Assistant surface, and troubleshoot Groq API or model issues.
 
-This wiki covers [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0), released on 24 October 2026, and repository development changes through [PR #66](https://github.com/barneyonline/ha-groq/pull/66). See [Release Notes](Release-Notes) for release history and upgrade guidance.
+This wiki covers Groq [v2.5.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.5.0), released on 12 December 2026. See [Release Notes](Release-Notes) for upgrade guidance.
 
 > [!IMPORTANT]
 > This is an unofficial community project. It is not affiliated with, endorsed by, or supported by Groq.
@@ -13,9 +13,9 @@ This wiki covers [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v
 
 | Task | Start here |
 | --- | --- |
-| Install through HACS or manually | [Installation](Installation) |
+| Install through Marketplace, HACS or manual copy | [Installation](Installation) |
 | Add an API key and named service entries | [Account and Service Setup](Account-and-Service-Setup) |
-| Use Assist, AI Tasks, streaming tools, browser search, citations, structured outputs, or local response caching | [Text Generation](Text-Generation) |
+| Use images and tools in Assist, run AI Tasks or enable browser search | [Text Generation](Text-Generation) |
 | Use voice pipelines, transcribe with timestamps, or translate recorded speech into English | [Speech-to-Text](Speech-to-Text) |
 | Generate speech through `tts.speak`, including Groq output formats, sample rate, speed, and Long TTS | [Text-to-Speech](Text-to-Speech) |
 | Analyze camera snapshots, media images, local images, image URLs, OCR prompts, or Qwen vision models | [Image Recognition](Image-Recognition) |
@@ -33,10 +33,10 @@ This wiki covers [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v
 
 ## Requirements
 
-- Home Assistant `2026.10.0` or newer. Upgrade Home Assistant before installing Groq v2.1.0.
+- Home Assistant `2026.12.0` or newer. Upgrade Home Assistant before installing Groq v2.5.0.
 - A Groq API key from the [Groq Console](https://console.groq.com/).
 - Network access from Home Assistant to `https://api.groq.com`.
-- Optional: `ffmpeg` on the Home Assistant host if you enable TTS audio normalization, Long TTS, or processed playback conversion.
+- Local `ffmpeg` is required for long recordings, Long TTS, audio normalization and playback conversion.
 
 ## Action targets
 

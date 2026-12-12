@@ -1,16 +1,28 @@
 <img src="images/banners/release-notes.png" alt="Release Notes banner" width="100%">
 
-This page covers published releases through [v2.1.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.1.0), plus repository development changes through [PR #66](https://github.com/barneyonline/ha-groq/pull/66).
+For full details, see the [changelog](https://github.com/barneyonline/ha-groq/blob/main/CHANGELOG.md) and [user guide](https://github.com/barneyonline/ha-groq/blob/v2.5.0/docs/user-guide.md).
 
-The 25 October 2026 wiki review checked all 12 merged PRs since the previous wiki update on 6 September: [v2.0.0 through `e7078c3`](https://github.com/barneyonline/ha-groq/compare/v2.0.0...e7078c3a4b8a895d7755fe4188ee1f9e6c1731bc). Earlier release summaries are retained below.
+## [v2.5.0](https://github.com/barneyonline/ha-groq/releases/tag/v2.5.0) — 12 December 2026
 
-For the complete project history, see the [changelog](https://github.com/barneyonline/ha-groq/blob/main/CHANGELOG.md) and [releases](https://github.com/barneyonline/ha-groq/releases).
+**Upgrade Home Assistant to 2026.12.0 or newer first.** Existing services keep their models. Check **Settings → System → Repairs** for retired models, permissions and terms.
 
-## Repository changes after v2.1.0
+- Replace Compound or Compound Mini with GPT-OSS 20B or 120B for [browser search](Text-Generation#browser-search-and-citations).
+- Use Qwen 3.8 27B for images with Assist tools or [structured camera results](Image-Recognition#structured-camera-results). Image limits include retained history and the 20 MB encoded request.
+- [Speech recognition](Speech-to-Text) now offers 44 languages and 66 locales. Direct uploads allow 25 MB. Long transcription supports up to 64 MiB and 30 minutes with local `ffmpeg`.
+- Orpheus matches the selected language and voices. Vocal directions apply only to English. Playback conversion may require `ffmpeg`.
+- Fixes cover tool validation, media picker inputs, service selection, saved options and speech playback.
 
-Updated Black from `26.3.1` to `26.10.1` in both Docker test environments and the pre-commit hook. This is a development dependency change on main after the published v2.1.0 release; the integration version remains `2.1.0`. See [Development](Development).
+## v2.4.0–v2.4.2
 
-Source PR: [#66 — Black dependency update](https://github.com/barneyonline/ha-groq/pull/66).
+Assist and AI Tasks accept up to 64 tool calls per round and share eight concurrent calls per account. Repairs link to affected services. Matching requests can share work, and speech recognition adds Polish.
+
+## v2.3.0–v2.3.1
+
+The minimum rose to Home Assistant 2026.11.0. These releases added Marketplace installation guidance, conditional settings and Hungarian speech recognition. They also improved image history handling and tool cancellation.
+
+## v2.2.0–v2.2.3
+
+**Vocabulary and context** helps Whisper recognise names and specialist terms. Maintenance releases improved speech request accounting, temporary file cleanup, streaming and model refreshes.
 
 ## v2.1.0 — 24 October 2026
 

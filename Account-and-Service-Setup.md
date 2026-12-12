@@ -75,7 +75,7 @@ Groq response actions require explicit targets so automations keep using the int
 | Service-level actions | `service_id` | `groq.generate_text`, `groq.generate_structured`, `groq.analyze_image`, `groq.extract_text_from_image`, `groq.transcribe_audio`, `groq.translate_audio` |
 | Account-level actions | `config_entry_id` | `groq.clear_cache`, `groq.list_models` |
 
-Home Assistant's action selector stores the stable service target. YAML also accepts the friendly service name when it uniquely matches one configured Groq service of that type. If multiple services have the same name, rename them or use the action selector so the stored target is unambiguous.
+Actions require a loaded Groq account. Select a service in Developer Tools → Actions to save its stable ID. Groq checks IDs first, then accepts a unique service name. If names overlap, use the ID.
 
 ## Model discovery
 
@@ -88,6 +88,8 @@ A successful empty or restricted model list is authoritative. If it contains no 
 Use `groq.list_models` from Developer Tools -> Actions when you need to inspect model data for a configured account. Select the Groq account with `config_entry_id`; enable `refresh` when you want Home Assistant to ask Groq for a fresh model list.
 
 <a href="images/list-models-action.png" target="_blank" rel="noopener"><img src="images/list-models-action.png" alt="List Models action" width="640"></a>
+
+After refreshing models, open **Settings → System → Repairs**. Follow the link to the affected service to review model terms, permissions or a retired model. Groq keeps your selection until you change it.
 
 ## Reauthentication
 

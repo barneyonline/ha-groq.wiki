@@ -33,6 +33,8 @@ A local response-cache hit makes no provider request and does not increment the 
 
 Sensors retain no prompts, generated responses, or source URLs. For downloadable integration diagnostics and issue reporting, see [Troubleshooting](Troubleshooting#diagnostics).
 
+Matching text or image requests can share one in-flight request when local caching is enabled. If Groq reports which token limit was reached, integration diagnostics distinguish input from output throttling.
+
 ## Related pages
 
 - [Account and Service Setup](Account-and-Service-Setup)

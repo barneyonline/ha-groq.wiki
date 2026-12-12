@@ -16,7 +16,7 @@ Use this page to configure Groq Image Recognition services for camera snapshots,
 1. Open the Groq integration page.
 2. Choose **Add Image Recognition**.
 3. Enter a friendly service name.
-4. Select a vision-capable model.
+4. Choose Qwen 3.8 27B when available. Optionally enable **Local response cache** for this service.
 5. Optionally set a system prompt to guide answers.
 6. Enable free-tier protection if you want this service paused locally after Groq reports a limit reset time.
 
@@ -35,7 +35,7 @@ data:
   service_id: Front Camera Vision
   prompt: Describe anything unusual in this camera image.
   camera_entity_id: camera.front_yard
-  model: meta-llama/llama-4-scout-17b-16e-instruct
+  model: qwen/qwen3.8-27b
 response_variable: groq_image
 ```
 
@@ -48,6 +48,28 @@ data:
   prompt: Describe anything unusual in this camera image.
   image_url: https://example.com/snapshot.jpg
 response_variable: groq_image
+```
+
+### Structured camera results
+
+For an automation that needs a number, configure the service with Qwen 3.8 and supply a schema. Replace the service and camera with your own. Read the validated count from `{{ delivery.data.parcel_count }}`. Omit the schema for a text response.
+
+```yaml
+action: groq.analyze_image
+data:
+  service_id: Front Camera Vision
+  camera_entity_id: camera.front_yard
+  prompt: Count visible delivery parcels.
+  schema_name: delivery
+  strict: true
+  schema:
+    type: object
+    properties:
+      parcel_count:
+        type: integer
+    required: [parcel_count]
+    additionalProperties: false
+response_variable: delivery
 ```
 
 ## Extract text action
@@ -78,19 +100,15 @@ The image actions support these input sources:
 
 Provide one image source per call.
 
-Camera snapshots, local image reads, and inline image data are limited to 20 MiB per action. Assist and AI Task image attachments have separate limits: at most four attachments, 10 MiB per attachment, and 20 MiB combined.
+The encoded request must fit within 20 MB, including text and history. Base64 encoding leaves less than 15 MB for source images.
+
+Assist and AI Tasks allow 10 MiB per attachment. Current images take priority over retained history. Together they count toward the model limit of three images for Qwen 3.8, five for Muse Spark Open or four by default.
 
 Image Recognition devices also offer optional [usage sensors](Usage-and-Diagnostics) for completed image analysis and OCR requests, token usage, and response time.
 
 ## Built-in fallback models
 
-The setup flow prefers live Groq model discovery. If discovery is unavailable, the integration has built-in fallback model IDs:
-
-- `meta-llama/llama-4-scout-17b-16e-instruct`
-- `qwen/qwen3.6-27b`
-- `meta-llama/llama-4-maverick-17b-128e-instruct`
-
-The model registry also detects Qwen vision models with `qwen/qwen3.6-` IDs and vision-capability metadata returned by Groq model discovery.
+Setup uses `qwen/qwen3.8-27b` when discovery is unavailable. Muse Spark Open is an option when Groq returns it for your account.
 
 ## Related pages
 
