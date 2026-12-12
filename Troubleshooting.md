@@ -32,8 +32,6 @@ API keys are redacted from diagnostics, but they should still never be posted in
 
 Runtime credential failures also start reauthentication. Known organization or project model-permission errors instead create a model-specific repair: check that model's permissions in Groq Console before replacing a working key. Matching successful requests or removal of obsolete configuration clears the relevant recoverable repair without clearing other services' issues.
 
-<a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
-
 ## Home Assistant version and upgrade failures
 
 Upgrade Home Assistant to `2026.12.0` or newer before installing Groq v2.5.0. For earlier versions, check the [compatibility table](Installation#updating). If an entry was created by a newer integration, reinstall a Groq version that supports it.

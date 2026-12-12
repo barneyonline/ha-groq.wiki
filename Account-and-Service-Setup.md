@@ -97,8 +97,6 @@ If Groq reports that credentials are invalid, Home Assistant starts a reauthenti
 
 This also applies when credentials are rejected during normal requests. A known organization or project model-permission error creates a model-specific repair instead of asking you to replace a working API key. Matching successful requests or configuration changes clear the relevant recoverable repair.
 
-<a href="images/groq-reauth-flow.png" target="_blank" rel="noopener"><img src="images/groq-reauth-flow.png" alt="Groq reauthentication flow" width="420"></a>
-
 ## Related pages
 
 - [Installation](Installation)

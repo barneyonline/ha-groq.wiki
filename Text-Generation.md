@@ -71,6 +71,8 @@ data:
 response_variable: groq_text
 ```
 
+<a href="images/generate-text-action.png" target="_blank" rel="noopener"><img src="images/generate-text-action.png" alt="Generate Text action" width="640"></a>
+
 ### Select a named service
 
 The `service_id` field is required for Text Generation response actions.
@@ -116,7 +118,12 @@ data:
 response_variable: groq_structured
 ```
 
-<a href="images/generate-text-action.png" target="_blank" rel="noopener"><img src="images/generate-text-action.png" alt="Generate Text action" width="640"></a>
+<details>
+<summary>Show Generate Text Output (<code>groq.generate_structured</code>)</summary>
+
+<a href="images/generate-structured-action.png" target="_blank" rel="noopener"><img src="images/generate-structured-action.png" alt="Generate Text Output action with JSON Schema and Strict Schema Mode" width="640"></a>
+
+</details>
 
 Explicit action arguments override service defaults. Omitted structured-output options inherit the service's configured schema name and strictness. Structured results are validated locally before they are returned or cached, including AI Task JSON fallback results. Schemas can use local references; remote schema fetching is disabled.
 
@@ -177,6 +184,8 @@ data:
 ```
 
 Select the account in Developer Tools -> Actions to obtain its stable `config_entry_id`.
+
+<a href="images/clear-cache-action.png" target="_blank" rel="noopener"><img src="images/clear-cache-action.png" alt="Clear Cache action with the Groq account selector" width="640"></a>
 
 ## Browser search and citations
 
